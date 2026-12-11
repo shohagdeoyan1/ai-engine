@@ -6,9 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>AI Engine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Safety: no external font load — system fonts only, nothing sent outside -->
 <style>
 :root{
   --bg:#edf0f5; --panel:#ffffff; --panel2:#f4f6fa; --ink:#131a26; --muted:#5b6a7f;
@@ -78,10 +76,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .msg .meta{display:block;margin-top:7px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.68rem;color:var(--muted)}
 .msg.user .meta{color:inherit;opacity:.65}
 .typing{align-self:flex-start;color:var(--muted);font-size:.88rem;font-weight:700;padding:4px 6px}
-.quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 4px}
-.quick button{min-height:38px;border:1px solid var(--line);background:var(--chip);border-radius:999px;
-  padding:7px 13px;font-size:.84rem;font-weight:700}
-.quick button:hover{border-color:var(--accent)}
 .composer{display:flex;gap:9px;padding:12px 16px 16px}
 .composer input{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:13px;
   background:var(--panel2);padding:10px 14px;font-size:1rem}
@@ -171,12 +165,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #gemList button{text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 11px;font-size:.86rem;font-weight:700}
 #gemList button.active{border-color:var(--accent);color:var(--accent)}
 .sidelinks{display:grid;gap:6px;padding:4px 16px}
-.suggest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px 4px}
-.suggest button{text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:14px;min-height:96px}
-.suggest button:hover{border-color:var(--accent)}
-.suggest b{display:block;font-size:.94rem;margin-bottom:5px}
-.suggest span{color:var(--muted);font-size:.82rem;line-height:1.45;display:block}
-.suggest .ic2{font-size:1.15rem;display:block;margin-bottom:7px}
 .msg .md p{margin:0 0 8px}.msg .md p:last-child{margin-bottom:0}
 .msg .md h3,.msg .md h4{margin:10px 0 6px;font-size:1rem}
 .msg .md ul,.msg .md ol{margin:6px 0 8px;padding-left:22px}
@@ -225,45 +213,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media (max-width:900px){
   .grid{grid-template-columns:minmax(0,1fr)}
   .chatcard{order:-1}
-  .suggest{grid-template-columns:repeat(2,minmax(0,1fr))}
   .toolgrid{grid-template-columns:minmax(0,1fr)}
   #chatHistory{max-height:170px}
 }
-@media (max-width:520px){.suggest{grid-template-columns:minmax(0,1fr)}.suggest button{min-height:0}}
 
 /* invite-only gate */
-body.locked .stats,body.locked .toolbar,body.locked .grid,body.locked .panel,body.locked .note{display:none}
+body.locked .stats,body.locked .toolbar,body.locked .grid,body.locked .panel:not(#panel-function),body.locked .note{display:none}
 body.locked .status .toggle,body.locked .status select,body.locked .status label{display:none}
-#gate{margin:14px 0}
-#gate .body{padding:20px 18px 18px;display:grid;gap:14px;max-width:720px}
-#gate h2{font-size:1.35rem;line-height:1.3}
-#gate .lede{color:var(--muted);line-height:1.6;margin:0}
-#gate ul{margin:0;padding-left:20px;line-height:1.7;color:var(--muted)}
-#gate form{display:grid;gap:10px;max-width:420px}
-#gate form[hidden]{display:none}
-#gate input[type="text"]{min-height:48px;border:1px solid var(--line);border-radius:12px;
-  background:var(--panel2);padding:10px 14px;font-size:1rem;color:inherit}
-#gate label{font-weight:700;font-size:.88rem;display:grid;gap:6px}
-#gate input[type="password"]{min-height:48px;border:1px solid var(--line);border-radius:12px;
-  background:var(--panel2);padding:10px 14px;font-size:1rem;color:inherit}
-#gate .primary{min-height:48px;border:none;border-radius:12px;background:var(--accent);
-  color:var(--accent-ink);font-weight:800;padding:10px 18px}
-#gate .primary:disabled{opacity:.55;cursor:not-allowed}
-#gate .switch{border:none;background:none;color:var(--accent);font-weight:700;text-align:left;padding:4px 0;min-height:40px}
-#gateMsg{font-weight:700;line-height:1.5}
-#gateMsg:empty{display:none}
-#gate .fine{color:var(--muted);font-size:.82rem;line-height:1.55;margin:0}
-#codePanel{margin:14px 0}
-#codePanel[hidden]{display:none}
-#codePanel .body{padding:16px;display:grid;gap:10px;max-width:480px}
-#codePanel form{display:grid;gap:10px}
-#codePanel label{font-weight:700;font-size:.88rem;display:grid;gap:6px}
-#codePanel input[type="password"]{min-height:46px;border:1px solid var(--line);border-radius:12px;
-  background:var(--panel2);padding:10px 14px;font-size:1rem;color:inherit}
-#codePanel .row{display:flex;flex-wrap:wrap;gap:8px}
-#codePanel button{min-height:44px;border:1px solid var(--line);background:var(--panel2);border-radius:11px;
-  padding:9px 15px;font-weight:700}
-#codePanel button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
 /* ===== animated avatar ===== */
 .avatar-stage{
@@ -412,10 +368,9 @@ body.locked .status .toggle,body.locked .status select,body.locked .status label
 /* ===== professional layout: chat first, stats last ===== */
 .wrap{display:flex;flex-direction:column}
 .wrap>.status{order:1}.wrap>.avatar-stage{order:2}
-.wrap>#gate,.wrap>#codePanel{order:3}.wrap>.toolbar{order:4}
+.wrap>.toolbar{order:4}
 .wrap>.grid{order:5}.wrap>.panel{order:6}.wrap>.stats{order:7}.wrap>.note{order:8}
 .toolbar{margin-top:14px}
-#gate[hidden]{display:none}
 
 /* ===== photo / video editing studios ===== */
 .editgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -589,7 +544,7 @@ body.locked .status .toggle,body.locked .status select,body.locked .status label
   .composer .iconbtn{color:#f5f6f8}
   .composer textarea{color:#f5f6f8}
   .composer textarea::placeholder{color:#b8bec9}
-  .suggest button,.quick button,.chatoptions button{background:#171a1f;border-color:#2b3039;color:#eef1f6}
+  .chatoptions button{background:#171a1f;border-color:#2b3039;color:#eef1f6}
   .optionpanel{background:#14171c;border-color:#2b3039}
 }
 @media (max-width:620px){
@@ -759,7 +714,7 @@ body[data-theme="dark"] .composer .iconbtn,body[data-theme="dark"] .composer tex
 body[data-theme="dark"] .msg.user{background:#2b2e34;color:#f5f6f8}
 body[data-theme="dark"] .msg.ai{color:#f2f4f7}
 body[data-theme="dark"] .msgactions .icon-action{color:#f2f4f7}
-body[data-theme="dark"] .suggest button,body[data-theme="dark"] .quick button,body[data-theme="dark"] .chatoptions button{background:#171a1f;border-color:#2b3039;color:#eef1f6}
+body[data-theme="dark"] .chatoptions button{background:#171a1f;border-color:#2b3039;color:#eef1f6}
 body[data-theme="light"]{
   --bg:#edf0f5;--panel:#ffffff;--panel2:#f4f6fa;--ink:#131a26;--muted:#5b6a7f;
   --line:#d9e0ea;--accent:#d97706;--accent-ink:#ffffff;--teal:#0f766e;
@@ -772,13 +727,13 @@ body[data-theme="light"] .composer .iconbtn,body[data-theme="light"] .composer t
 body[data-theme="light"] .msg.user{background:#e9edf4;color:#171c26}
 body[data-theme="light"] .msg.ai{color:#131a26}
 body[data-theme="light"] .msgactions .icon-action{color:#131a26}
-body[data-theme="light"] .suggest button,body[data-theme="light"] .quick button,body[data-theme="light"] .chatoptions button{background:#f4f6fa;border-color:#d9e0ea;color:#131a26}
+body[data-theme="light"] .chatoptions button{background:#f4f6fa;border-color:#d9e0ea;color:#131a26}
 
 /* ===== sob settings ek jaigai — Settings hub ===== */
 /* pashe / niche scattered settings + editing options ar dekhabe na;
    sob Settings panel theke khulbe. Hidden controls JS-er jonno DOM-e thake. */
 .status .tag,.status select,.status label,.status .toggle{display:none!important}
-.toolbar,.sidebar,.side,.stats,.suggest,.quick,.chatoptions,.modelpick,.drawer-settings,#chatMenuBtn,.drawer-overlay,.account-overlay{display:none!important}
+.toolbar,.sidebar,.side,.stats,.chatoptions,.modelpick,.drawer-settings,#chatMenuBtn,.drawer-overlay,.account-overlay{display:none!important}
 .grid{grid-template-columns:minmax(0,1fr)!important}
 .settings-open-btn{
   margin-left:auto;min-height:44px;border:1px solid var(--line);background:var(--panel2);
@@ -787,7 +742,6 @@ body[data-theme="light"] .suggest button,body[data-theme="light"] .quick button,
 }
 .settings-open-btn:hover{border-color:var(--accent);color:var(--accent)}
 .settings-open-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-body.locked #settingsBtn{display:none!important}
 .back-settings{
   margin-left:auto;min-height:38px;border:1px solid var(--line);background:var(--panel2);
   border-radius:999px;padding:7px 14px;font-size:.84rem;font-weight:800;color:var(--muted);
@@ -837,7 +791,7 @@ body.locked #settingsBtn{display:none!important}
   line-height:1.6;resize:vertical;box-sizing:border-box;
 }
 
-/* ===== Professional Core v19: icon system ===== */
+/* ===== Professional Core v24: icon system ===== */
 .uicon{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
 .toolbar button,.sidebtn{display:inline-flex;align-items:center;gap:8px}
 .sidebtn{width:100%}
@@ -847,9 +801,6 @@ body.locked #settingsBtn{display:none!important}
   background:var(--chip);border:1px solid var(--line);color:var(--accent)}
 .layer .ic .uicon{width:20px;height:20px;vertical-align:0}
 .layer.active .ic{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.suggest .ic2{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
-  background:var(--chip);border:1px solid var(--line);color:var(--accent)}
-.suggest .ic2 .uicon{width:20px;height:20px;vertical-align:0}
 .brandmark{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;
   background:linear-gradient(145deg,#f59e0b,#d97706);color:#1a1205;box-shadow:var(--shadow)}
 .brandmark svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -858,6 +809,76 @@ body.locked #settingsBtn{display:none!important}
 .toggle .uicon{width:16px;height:16px;vertical-align:-3px;margin-right:2px}
 #micBtn .uicon{width:22px;height:22px;vertical-align:0}
 #micBtn.listening .uicon{stroke:#fff}
+
+/* ===== Safety + Login: privacy pill, profile, PIN lock, Google ===== */
+.privacy-pill{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 12px;
+  border:1px solid var(--line);border-radius:999px;background:var(--panel2);
+  font-size:.8rem;font-weight:800;color:var(--teal)}
+.privacy-pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.account-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 7px;
+  border:1px solid var(--line);border-radius:999px;background:var(--panel2);
+  font-weight:800;font-size:.88rem;color:var(--ink)}
+.account-btn:hover{border-color:var(--accent);color:var(--accent)}
+.account-btn .avatar-initial{width:28px;height:28px;font-size:.85rem}
+.wrap>#loginScreen{order:3}
+#loginScreen{margin:14px 0}
+#loginScreen[hidden]{display:none}
+#loginScreen .body{padding:20px 18px 18px;display:grid;gap:14px;max-width:760px}
+#loginScreen h2{font-size:1.35rem;line-height:1.3;margin:0}
+#loginScreen .lede{color:var(--muted);line-height:1.6;margin:0}
+#loginScreen .fine{color:var(--muted);font-size:.84rem;line-height:1.6;margin:0}
+#loginScreen .warn-note{border:1px solid var(--line);background:var(--panel2);border-radius:13px;
+  padding:11px 13px;line-height:1.6;font-size:.88rem;color:var(--muted)}
+#loginScreen .warn-note b{color:var(--ink)}
+.login-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.login-head .spacer{flex:1}
+.login-close{min-height:38px;border:1px solid var(--line);background:var(--panel2);border-radius:999px;
+  padding:7px 14px;font-weight:800;font-size:.85rem;color:var(--muted)}
+.login-close:hover{border-color:var(--accent);color:var(--accent)}
+.login-profile-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:800}
+.login-profile-line .avatar-initial{width:38px;height:38px;font-size:1.05rem}
+.login-profile-line .muted{color:var(--muted);font-weight:650;font-size:.88rem}
+#loginScreen form{display:grid;gap:10px;max-width:440px}
+#loginScreen form[hidden]{display:none}
+#loginScreen label{font-weight:700;font-size:.88rem;display:grid;gap:6px}
+#loginScreen input{min-height:48px;border:1px solid var(--line);border-radius:12px;
+  background:var(--panel2);padding:10px 14px;font-size:1rem;color:inherit;max-width:100%}
+#loginScreen input.pin-input{letter-spacing:.35em;font-size:1.25rem;text-align:center;font-weight:800}
+#loginScreen .primary{min-height:48px;border:none;border-radius:12px;background:var(--accent);
+  color:var(--accent-ink);font-weight:800;padding:10px 18px}
+#loginScreen .primary:disabled{opacity:.55;cursor:not-allowed}
+#loginScreen .switch{border:none;background:none;color:var(--accent);font-weight:700;text-align:left;padding:4px 0;min-height:40px}
+.google-btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:50px;
+  max-width:440px;width:100%;border:1px solid #dadce0;border-radius:12px;background:#ffffff;
+  color:#1f1f1f;font-weight:700;font-size:.98rem;padding:10px 18px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.google-btn:hover{box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.google-g{font-size:1.3rem;font-weight:800;line-height:1;
+  background:conic-gradient(from -45deg,#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.login-msg{font-weight:750;line-height:1.55;margin:0}
+.login-msg:empty{display:none}
+.login-msg.err{color:#dc2626}
+@media (prefers-color-scheme:dark){.login-msg.err{color:#f87171}}
+.profile-list{display:grid;gap:8px;max-width:560px}
+.profile-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border:1px solid var(--line);
+  background:var(--panel2);border-radius:13px;padding:10px 13px;min-width:0}
+.profile-row .avatar-initial{width:34px;height:34px;font-size:.95rem}
+.profile-row .grow{flex:1;min-width:140px;line-height:1.45}
+.profile-row .grow .muted{color:var(--muted);font-size:.84rem;display:block;word-wrap:break-word}
+.profile-row button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--panel);
+  border-radius:10px;padding:7px 13px;font-size:.85rem;font-weight:800}
+.profile-row button:hover{border-color:var(--accent);color:var(--accent)}
+.profile-row button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.google-links{display:flex;flex-wrap:wrap;gap:8px}
+.google-links a{display:inline-flex;align-items:center;min-height:42px;border:1px solid var(--line);
+  background:var(--panel2);border-radius:10px;padding:8px 14px;font-weight:800;
+  color:var(--ink);text-decoration:none;font-size:.9rem}
+.google-links a:hover{border-color:var(--accent);color:var(--accent)}
+body.pin-locked .grid,body.pin-locked .panel,body.pin-locked .stats,body.pin-locked .toolbar,
+body.pin-locked .note,
+body.signed-out .grid,body.signed-out .panel,body.signed-out .stats,body.signed-out .toolbar,
+body.signed-out .note{display:none!important}
+body.pin-locked #settingsBtn,body.signed-out #settingsBtn{display:none!important}
 </style>
 </head>
 <body>
@@ -867,7 +888,9 @@ body.locked #settingsBtn{display:none!important}
     <span class="dot" aria-hidden="true"></span>
     <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9"/><circle cx="10.4" cy="11.4" r=".7" fill="currentColor" stroke="none"/><circle cx="13.6" cy="11.4" r=".7" fill="currentColor" stroke="none"/><path d="M10.6 14.2c.5.5 2.3.5 2.8 0"/></svg></span>
     <span class="name">Lion <span>Engine</span> Core</span>
-    <span class="ver-badge">Professional Core · v20</span>
+    <span class="ver-badge">Professional Core · v24</span>
+    <span class="privacy-pill" id="privacyPill" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="privacyPillText">Private — data stays on your device</span></span>
+    <button type="button" class="account-btn" id="accountBtn" aria-label="Profile, sign in and PIN lock"><span class="avatar-initial" id="accountBtnInitial">S</span><span id="accountBtnName">Shohag</span></button>
     <button type="button" class="settings-open-btn" id="settingsBtn" aria-label="Open Settings">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
       Settings
@@ -878,11 +901,7 @@ body.locked #settingsBtn{display:none!important}
       <option value="thinking">Lion Thinking</option>
       <option value="pro">Lion Pro</option>
     </select>
-    <button type="button" class="toggle" id="voiceToggle" aria-pressed="false"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg> Voice: Off</button>
     <button type="button" class="toggle" id="traceToggle" aria-pressed="true"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.5" y="10.5" width="3" height="3" rx="1"/><path d="M9 7V4M15 7V4M9 20v-3M15 20v-3M7 9H4M7 15H4M20 9h-3M20 15h-3"/></svg> Reasoning: On</button>
-    <button type="button" class="toggle" id="inviteBtn"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 8-8"/><path d="m16 7 3 3M13.5 9.5l2 2"/></svg> Invite / API key</button>
-    <button type="button" class="toggle" id="changeCodeBtn" hidden>API key / invite code bodlau</button>
-    <button type="button" class="toggle" id="lockBtn" hidden><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Lock</button>
   </div>
 
   <section class="card avatar-stage" id="avatarStage" data-state="idle" aria-label="Lion Engine animated avatar">
@@ -976,7 +995,7 @@ body.locked #settingsBtn{display:none!important}
     <div class="avatar-info">
       <div class="avatar-top">
         <span class="avatar-state" id="avatarState">● Ready</span>
-        <span class="tag">PROFESSIONAL CORE · v20</span>
+        <span class="tag">PROFESSIONAL CORE · v24</span>
       </div>
       <p class="avatar-bubble" id="avatarBubble" aria-live="polite">I am Lion</p>
       <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -988,63 +1007,80 @@ body.locked #settingsBtn{display:none!important}
     </div>
   </section>
 
-  <section class="card" id="gate" aria-label="Invite and API key setup" hidden>
+
+  <section class="card" id="loginScreen" aria-label="Sign in, profile and PIN lock" hidden>
     <div class="body">
-      <h2><span class="spark">✦</span> Invite / API key setup</h2>
-      <p class="lede">Chaile ekhane nijer API key / invite code set kore Lock chap dile page lock hobe; invited member-ra ek-i API key + invite token diye unlock korbe.</p>
-      <ul>
-        <li>Chat, voice ar bhasha auto-detect</li>
-        <li>Write, quiz, Deep Research, Canvas, Image Studio</li>
-        <li>Coding Studio — code lekha, bujhano, fix/debug, run/preview, copy, download</li>
-        <li>Gems, chat history, sob tool</li>
-        <li>Sob settings ar tool Settings panel-e ek jaigai</li>
-      </ul>
+      <div class="login-head">
+        <h2 id="loginTitle">Sign in</h2>
+        <span class="spacer"></span>
+        <button type="button" class="login-close" id="loginCloseBtn">‹ Chat-e fero</button>
+      </div>
+      <p class="lede" id="loginSub">Profile banau, PIN diye lock koro, ba Google/Gmail label diye sign in koro — sob ei device-ei, ei session-ei.</p>
+      <div class="login-profile-line">
+        <span class="avatar-initial" id="loginInitial">S</span>
+        <span id="loginProfileName">Shohag</span>
+        <span class="muted" id="loginProfileMeta">Owner profile</span>
+      </div>
 
-      <form id="gateSetup">
-        <p class="lede"><strong>Owner setup (prothom bar):</strong> Shohag, nijer API key ekbar ekhane paste koro — ei API key-tai invite code hobe. Invited member-ra ek-i API key diye full free service unlock korbe.</p>
-        <label>API key / invite code
-          <input type="password" id="setupCode" autocomplete="new-password" placeholder="Nijer API key paste koro">
+      <form id="pinForm" hidden>
+        <label>PIN dao
+          <input type="password" class="pin-input" id="pinInput" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••" aria-label="PIN">
         </label>
-        <label>API key / invite code abar paste koro
-          <input type="password" id="setupCode2" autocomplete="new-password" placeholder="Ek-i API key abar paste koro">
-        </label>
-        <button type="submit" class="primary">API key set kore unlock koro</button>
-        <button type="button" class="switch" id="showEnterBtn">Amar kache API key / invite code ache — unlock korbo</button>
+        <button type="submit" class="primary" id="pinUnlockBtn">Unlock koro</button>
+        <p class="login-msg err" id="pinMsg" aria-live="polite"></p>
       </form>
 
-      <form id="gateEnter" hidden>
-        <p class="lede"><strong>Invited member:</strong> Shohag-er deoa ek-i API key / invite code ar invite token dao, full free service unlock hobe.</p>
-        <label>API key / invite code
-          <input type="password" id="enterCode" autocomplete="current-password" placeholder="Shohag-er deoa API key paste koro">
+      <button type="button" class="google-btn" id="googleBtn"><span class="google-g" aria-hidden="true">G</span> Continue with Google</button>
+
+      <form id="googleForm" hidden>
+        <p class="lede"><strong>Gmail profile:</strong> naam ar Gmail address dao — eta sudhu profile label. Google password kokhono chaowa hobe na, dio-o na.</p>
+        <label>Naam
+          <input type="text" id="googleName" autocomplete="name" placeholder="Jemon: Shohag">
         </label>
-        <label>Invite token
-          <input type="text" id="enterToken" autocomplete="off" placeholder="Shohag-er deoa invite token lekho">
+        <label>Gmail address
+          <input type="email" id="googleGmail" autocomplete="email" placeholder="tomar Gmail address lekho">
         </label>
-        <button type="submit" class="primary" id="enterBtn">Unlock koro</button>
-        <button type="button" class="switch" id="showSetupBtn">Owner setup-e fero</button>
+        <label id="googlePinWrap">PIN set koro (optional, 4–8 digit)
+          <input type="password" id="googlePin" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="PIN na chaile khali rakho">
+        </label>
+        <button type="submit" class="primary">Google profile diye sign in koro</button>
+        <p class="login-msg" id="googleMsg" aria-live="polite"></p>
       </form>
 
-      <p id="gateMsg" aria-live="polite"></p>
-      <p class="fine">API key page-e lekha nai, kothao save-o hoy na, kothao pathano-o hoy na — shudhu invite code hishebe ei page-ei check hoy. Owner API key set korle ekta invite token pabe — API key + token shudhu invited member-der dio, onno karo sathe share koro na.</p>
-    </div>
-  </section>
+      <div id="profilePicker">
+        <p class="lede"><strong>Profile bachai koro:</strong></p>
+        <div class="profile-list" id="profileList"></div>
+      </div>
 
-  <section class="card" id="codePanel" aria-label="Change API key / invite code" hidden>
-    <div class="body">
-      <h2>API key / invite code bodlau</h2>
-      <form id="changeCodeForm">
-        <label>Notun API key / invite code
-          <input type="password" id="newCode" autocomplete="new-password" placeholder="Notun API key paste koro">
+      <form id="createProfileForm">
+        <p class="lede"><strong>Notun local profile banau:</strong></p>
+        <label>Naam
+          <input type="text" id="createName" autocomplete="name" placeholder="Tomar naam lekho">
         </label>
-        <label>Notun API key / invite code abar paste koro
-          <input type="password" id="newCode2" autocomplete="new-password" placeholder="Ek-i API key abar paste koro">
+        <label>Gmail address (optional)
+          <input type="email" id="createGmail" autocomplete="email" placeholder="Gmail label (optional)">
         </label>
-        <div class="row">
-          <button type="submit" class="primary">API key bodle dao</button>
-          <button type="button" id="cancelCodeBtn">Cancel</button>
-        </div>
+        <label>PIN set koro (optional, 4–8 digit)
+          <input type="password" id="createPin" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="PIN na chaile khali rakho">
+        </label>
+        <label>PIN abar dao
+          <input type="password" id="createPin2" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="Ek-i PIN abar dao">
+        </label>
+        <button type="submit" class="primary">Profile baniye sign in koro</button>
+        <p class="login-msg" id="createMsg" aria-live="polite"></p>
       </form>
-      <p id="codeMsg" aria-live="polite"></p>
+
+      <p class="login-msg" id="loginMsg" aria-live="polite"></p>
+
+      <div class="google-links" aria-label="Google options">
+        <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Gmail kholo</a>
+        <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Google Drive</a>
+        <a href="https://myaccount.google.com/" target="_blank" rel="noopener noreferrer">Google account</a>
+      </div>
+
+      <p class="warn-note"><b>Safety:</b> Private — data stays on your device. Password, OTP, card/bank number, token ekhane kokhono dio na — AI egula save, repeat ba share kore na. Keu secret pathale warning diye mask kore dibe.</p>
+      <p class="warn-note"><b>PIN lock:</b> Local lock only — not bank-grade security. Server nai, tai device + page source thakle keu bypass korte pare. PIN sudhu ei session-er memory-te thake; kono file, brain export ba page-e lekha hoy na. Page reload korle PIN/profile muche jabe — tokhon chat abar khulbe.</p>
+      <p class="warn-note"><b>Google:</b> Google sign-in here links a local profile only — it does not verify the Google account on a server. Real Google account verification needs a server-backed build. Gmail address sudhu profile label; Google password kokhono rakha hoy na.</p>
     </div>
   </section>
 
@@ -1100,7 +1136,6 @@ body.locked #settingsBtn{display:none!important}
 
     <section class="card chatcard" aria-label="Chat with the engine">
       <div class="chat-topbar">
-        <h2 class="sr-only">Talk to Lion Engine</h2>
         <button type="button" class="topicon" id="chatMenuBtn" aria-label="Open sidebar menu" aria-expanded="false" aria-controls="sidebarDrawer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -1167,9 +1202,7 @@ body.locked #settingsBtn{display:none!important}
         <button type="button" data-top-action="copy-last">Copy last answer</button>
         <button type="button" data-top-action="clear">Clear chat</button>
       </div>
-      <div class="suggest" id="suggest" aria-label="Suggestion cards"></div>
       <div id="chat" aria-live="polite"></div>
-      <div class="quick" id="quick"></div>
       <div class="chatoptions" aria-label="Chat options">
         <button type="button" data-chat-option="voice" aria-expanded="false" aria-controls="chatOptionPanel">🎙️ Voice</button>
         <button type="button" data-chat-option="personal" aria-expanded="false" aria-controls="chatOptionPanel">👤 Personal</button>
@@ -1227,13 +1260,13 @@ body.locked #settingsBtn{display:none!important}
       </section>
 
       <section class="card" aria-label="Engine layers">
-        <div class="head"><h2>Engine layers</h2><span class="sub">Professional Core v20</span></div>
+        <div class="head"><h2>Engine layers</h2><span class="sub">Professional Core v24</span></div>
         <div class="layers" id="layers">
           <div class="layer" data-layer="understand"><span class="ic"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span><div><b>Understanding</b><span>Bhasha auto-detect kore sei bhashay uttor deoar chesta kore — 75 bhashar sadharon kotha jane, select korte hoy na.</span></div></div>
           <div class="layer" data-layer="memory"><span class="ic"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-13"/><path d="M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8"/></svg></span><div><b>Memory &amp; learning</b><span>"Shikho: …" bolle mone rakhe, pore jiggesh korle bole.</span></div></div>
           <div class="layer" data-layer="reason"><span class="ic"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.5" y="10.5" width="3" height="3" rx="1"/><path d="M9 7V4M15 7V4M9 20v-3M15 20v-3M7 9H4M7 15H4M20 9h-3M20 15h-3"/></svg></span><div><b>Reasoning</b><span>Hisab ar word-problem step-by-step solve kore.</span></div></div>
           <div class="layer" data-layer="tools"><span class="ic"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.6 3.5-.6a4 4 0 0 1-5.2 4L7 21.6a2 2 0 0 1-2.8-2.8l9.7-9.7a4 4 0 0 1 .6-2.6Z"/></svg></span><div><b>Tools</b><span>Calculator, somoy, unit convert, BMI, password, summary.</span></div></div>
-          <div class="layer" data-layer="voice"><span class="ic"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></span><div><b>Voice</b><span>Mic diye bolo; engine professional tone-e, porishkar uccharone, sentence dhore voice-e uttor dey.</span></div></div>
+          <div class="layer" data-layer="voice"><span class="ic"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg></span><div><b>Voice</b><span>Voice reply default off — text-e uttor dey. Mic diye bolle ba "voice-e bolo" bolle professional tone-e, porishkar uccharone voice-eo uttor dey.</span></div></div>
           <div class="layer" data-layer="write"><span class="ic"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><div><b>Write &amp; Coding</b><span>Essay, poem, letter, professional email/message, formal rewrite, situation onujayi ki bolbe. Coding Studio-te code lekha, bujhano, fix/debug, run/preview, copy, download.</span></div></div>
           <div class="layer" data-layer="create"><span class="ic"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 9.5-9.5"/><path d="M15 4l.7 1.8L17.5 6.5l-1.8.7L15 9l-.7-1.8L12.5 6.5l1.8-.7Z"/><path d="M19 11l.5 1.3 1.3.5-1.3.5L19 14.6l-.5-1.3-1.3-.5 1.3-.5Z"/></svg></span><div><b>Photo &amp; Video Editing</b><span>Photo filter/crop/rotate/text, video trim/filter/speed/caption ar edited video export — sob browser-ei.</span></div></div>
           <div class="layer" data-layer="research"><span class="ic"><svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><div><b>Deep Research</b><span>Topic niye structured report, quiz, flashcards, compare.</span></div></div>
@@ -1565,7 +1598,7 @@ var state = {
   messages: 0, toolRuns: 0,
   learned: [],   // {q, a}
   memory: [],    // {text}
-  voiceOn: false, traceOn: true, voiceLang: "bn-BD",
+  traceOn: true, voiceLang: "bn-BD",
   lastAnswer: "", jokeIdx: 0, storyIdx: 0
 };
 
@@ -2077,10 +2110,24 @@ function setLayer(name){
   layers.forEach(function(el){ el.classList.toggle("active", el.getAttribute("data-layer") === name); });
 }
 
-/* ---------- voice ---------- */
-function speak(text){
-  if (!state.voiceOn) return;
+/* ---------- voice: OFF by default ----------
+   Text answer always. Voice only when the user asks for voice in
+   that message ("bolo", "voice-e bolo", "kotha bolo", "speak",
+   "awaz-e bolo") or spoke through the mic / live voice. */
+function wantsVoice(raw){
+  var n = norm(raw || "");
+  if (/(voice|awaz|awaj|kotha bolo|bole dao|mukhe bolo|shonao|sunao|shunao|speak|read aloud|say it)/.test(n)) return true;
+  if (/\bbolo\b/.test(n)) return true;
+  if (/(বলো|ভয়েস|আওয়াজ|শোনাও)/.test(String(raw || ""))) return true;
+  return false;
+}
+function speak(text, force){
+  if (!force) return;
   speakProfessional(text, "Uttor bolchi — shono.");
+}
+/* clean chat open: avatar, "I am Lion" and chat box only — no welcome text, no spoken greeting */
+function greet(){
+  setAvatar("idle", "I am Lion");
 }
 
 /* ---------- engine ---------- */
@@ -2404,7 +2451,7 @@ function send(text){
     if (state.traceOn) renderTrace(r.steps, r.conf);
     setLayer(r.layer);
     updateStats();
-    speak(r.text);
+    speak(r.text, wantsVoice(raw));
   }, 30);
 }
 
@@ -2415,28 +2462,7 @@ $("composer").addEventListener("submit", function(e){
   inputEl.focus();
 });
 
-/* quick prompts */
-["Tumi ke?", "250 + 175 koto?", "France er rajdhani ki?", "Shikho: amar priyo rong = nil",
- "Amar priyo rong ki?", "Ajke tarikh ki?", "5 km to mile", "Ekta joke bolo", "Help"]
-.forEach(function(q){
-  var b = document.createElement("button");
-  b.type = "button"; b.textContent = q;
-  b.addEventListener("click", function(){ send(q); });
-  $("quick").appendChild(b);
-});
-
 /* toggles */
-$("voiceToggle").addEventListener("click", function(){
-  state.voiceOn = !state.voiceOn;
-  this.setAttribute("aria-pressed", String(state.voiceOn));
-  this.textContent = state.voiceOn ? "Voice: On" : "Voice: Off";
-  if (!state.voiceOn && "speechSynthesis" in window){
-    avatarSpeakSeq++;
-    window.speechSynthesis.cancel();
-    if (avatarState() === "speaking") setAvatar("idle", AVATAR_IDLE_MSG);
-  }
-  if (state.voiceOn) setLayer("voice");
-});
 $("traceToggle").addEventListener("click", function(){
   state.traceOn = !state.traceOn;
   this.setAttribute("aria-pressed", String(state.traceOn));
@@ -2482,7 +2508,7 @@ micBtn.addEventListener("click", function(){
   rec.onresult = function(ev){
     var said = ev.results[0][0].transcript;
     inputEl.value = said;
-    send(said);
+    send(said, { viaMic: true });
     inputEl.value = "";
     if (typeof syncComposer === "function") syncComposer();
   };
@@ -2969,7 +2995,7 @@ runEngine = function(raw){
    Internal brain data (not displayed as a list): 75 languages' common phrases
    (600 phrases), language records for all 197 countries, 197 countries,
    118 elements, 53 animals, 92 words in 8 languages, 64 Bangladesh districts,
-   167 general-knowledge Q&A answered in 8 languages. With the Wisdom Core
+   167 general-knowledge Q&A answered in 8 languages. With the Professional Core
    below (73 wisdom Q&A) and the table-derived questions (197 countries x
    capital/currency/language/continent, elements, animals, words, districts),
    the engine answers 1559 distinct Q&A — well over the promised 600+.
@@ -3106,8 +3132,8 @@ function proAnswer(raw){
                 : "I know common phrases in 75 languages (hello, how are you, thank you, please, sorry, yes, no, goodbye), and capital/currency/language/continent for all 197 countries. Try: \"How do you say thank you in Japanese?\"",
              "language-capability", 95, "Professional core: 75 phrase languages + 197 countries.");
   if (/(training|trained|professional model|ai model|tumi ki model|kon model|which model|your model|tomar model)/.test(n))
-    return R(bl ? "Ami Lion Engine Wisdom Core — page-er vitore chola best in-page rule engine. Boro company-r moto trained model na, kintu amake shikhano hoyeche chinta, siddhanto, somossa somadhan, 75 bhashar kotha, 197 desher rajdhani/mudra/bhasha/mohadesh, 118 element, 53 prani, 92 shobdo (8 bhashay), Bangladesh-er 64 jela, ar 1500+ sotti uttor deoa jay emon Q&A. Ja jani na, baniye bolbo na — shikhiye dile mone rakhbo."
-                : "I am the Lion Engine Wisdom Core — the best in-page rule engine, not a big trained model. I have been taught thinking, decisions, problem solving, phrases in 75 languages, capital/currency/language/continent for 197 countries, 118 elements, 53 animals, 92 words in 8 languages, 64 Bangladesh districts, and 1500+ truly answerable Q&A. If I don't know something, I won't invent it — teach me and I'll remember.",
+    return R(bl ? "Ami Lion Engine Professional Core — page-er vitore chola best in-page rule engine. Boro company-r moto trained model na, kintu amake shikhano hoyeche chinta, siddhanto, somossa somadhan, 75 bhashar kotha, 197 desher rajdhani/mudra/bhasha/mohadesh, 118 element, 53 prani, 92 shobdo (8 bhashay), Bangladesh-er 64 jela, ar 1500+ sotti uttor deoa jay emon Q&A. Ja jani na, baniye bolbo na — shikhiye dile mone rakhbo."
+                : "I am the Lion Engine Professional Core — the best in-page rule engine, not a big trained model. I have been taught thinking, decisions, problem solving, phrases in 75 languages, capital/currency/language/continent for 197 countries, 118 elements, 53 animals, 92 words in 8 languages, 64 Bangladesh districts, and 1500+ truly answerable Q&A. If I don't know something, I won't invent it — teach me and I'll remember.",
              "model-info", 95, "Professional core identity + honest limits.");
 
   /* phrase in a language: "japanese e dhonnobad kivabe bole" */
@@ -4103,7 +4129,6 @@ function openChat(id){
   state.currentId = id;
   state.currentChat = c.entries;
   chatEl.innerHTML = "";
-  $("suggest").style.display = "none";
   c.entries.forEach(function(e){
     if (e.who === "user") addMsg(e.text, "user");
     else renderAiMsg(e.text, e.meta, e.prompt, e, false);
@@ -4115,7 +4140,6 @@ function newChat(){
   state.currentId = null;
   state.currentChat = [];
   chatEl.innerHTML = "";
-  $("suggest").style.display = "";
   greet();
   renderHistory();
   inputEl.focus();
@@ -4198,19 +4222,19 @@ function renderAiMsg(text, meta, prompt, entry, stream){
     };
   } else {
     finish();
-    if (stream && (!state.voiceOn || !("speechSynthesis" in window)))
+    if (stream && (!("speechSynthesis" in window) || !window.speechSynthesis.speaking))
       setAvatar("happy", "Uttor diyechi. Aro kichu jante chao?", 1700);
   }
   return d;
 }
 
 /* ---------- new send flow ---------- */
-send = function(text){
+send = function(text, opts){
   var raw = (text || "").trim();
   if (!raw) return;
+  var askVoice = !!((opts && opts.viaMic) || wantsVoice(raw));
   if (/(coding studio|code studio)/i.test(raw) && /(kholo|open|dekhao)/i.test(raw) && $("panel-code").hidden)
     openPanel("panel-code");
-  $("suggest").style.display = "none";
   addMsg(raw, "user");
   setAvatar("thinking", "Chinta korchi… tomar proshner uttor sajachhi.");
   state.currentChat.push({ who: "user", text: raw });
@@ -4231,11 +4255,11 @@ send = function(text){
     setLayer(r.layer);
     updateStats();
     upsertChat();
-    speak(r.text);
+    speak(r.text, askVoice);
   }, state.mode === "fast" ? 30 : 140);
 };
 
-/* ---------- suggestions + quick prompts ---------- */
+/* ---------- panels ---------- */
 function openPanel(id, forceOpen){
   var panel = $(id);
   if (!panel) return;
@@ -4247,34 +4271,6 @@ function openPanel(id, forceOpen){
   panel.hidden = !willOpen;
   if (willOpen) panel.scrollIntoView({ block: "start" });
 }
-[
-  ['<svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>', "Likho", "Essay, poem, letter, email sajiye dao", function(){ send("Essay likho poribesh niye"); }],
-  ['<svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/><path d="m13.5 5-3 14"/></svg>', "Coding", "Code lekho, bujhao, fix/debug, run/preview", function(){ openPanel("panel-code"); }],
-  ['<svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>', "Photo Edit", "Filter, crop, rotate, text — download", function(){ openPanel("panel-photo", true); }],
-  ['<svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg>', "Video Edit", "Trim, filter, speed, caption, export", function(){ openPanel("panel-video", true); }],
-  ['<svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>', "Deep Research", "Topic niye structured report", function(){ openPanel("panel-research"); }],
-  ['<svg class="uicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z"/></svg>', "Idea dao", "Brainstorm ar plan sajau", function(){ send("Idea dao online business niye"); }]
-].forEach(function(s){
-  var b = document.createElement("button");
-  b.type = "button";
-  var ic = document.createElement("span"); ic.className = "ic2"; ic.innerHTML = s[0];
-  var t = document.createElement("b"); t.textContent = s[1];
-  var d = document.createElement("span"); d.textContent = s[2];
-  b.appendChild(ic); b.appendChild(t); b.appendChild(d);
-  b.addEventListener("click", s[3]);
-  $("suggest").appendChild(b);
-});
-$("quick").innerHTML = "";
-["Tumi ke?", "250 + 175 koto?", "France er rajdhani ki?", "Essay likho poribesh niye",
- "Code banau calculator", "Quiz banau", "Deep research Bangladesh", "Idea dao business niye",
- "Shikho: amar priyo rong = nil", "Help"]
-.forEach(function(q){
-  var b = document.createElement("button");
-  b.type = "button"; b.textContent = q;
-  b.addEventListener("click", function(){ send(q); });
-  $("quick").appendChild(b);
-});
-
 /* ---------- screenshot-style top bar, composer and live voice ---------- */
 function syncComposer(){
   var form = $("composer");
@@ -4335,9 +4331,8 @@ document.querySelectorAll("[data-top-action]").forEach(function(b){
       if (state.lastAnswer) $("copyBtn").click();
       else addMsg("Copy korar moto answer ekhono nai — age ekta proshno koro.", "ai", "copy · empty");
     }
-    else if (action === "voice-reply") $("voiceToggle").click();
     else if (action === "reasoning") $("traceToggle").click();
-    else if (action === "invite") $("inviteBtn").click();
+    else if (action === "invite") openInviteSettings();
     else if (action === "clear"){ stopLiveVoice(); $("clearChatBtn").click(); }
   });
 });
@@ -4388,7 +4383,7 @@ function startLiveListening(){
   rec.onresult = function(ev){
     gotResult = true;
     var said = ev.results[0][0].transcript;
-    send(said);
+    send(said, { viaMic: true });
     if (!("speechSynthesis" in window))
       setTimeout(startLiveListening, 1000);
   };
@@ -4413,11 +4408,7 @@ $("liveVoiceBtn").addEventListener("click", function(){
   if (state.liveVoice){ stopLiveVoice(); return; }
   state.liveVoice = true;
   setLiveButton();
-  if (!state.voiceOn) $("voiceToggle").click();
   startLiveListening();
-});
-$("voiceToggle").addEventListener("click", function(){
-  if (!state.voiceOn && state.liveVoice) stopLiveVoice();
 });
 $("stopVoiceBtn").addEventListener("click", function(){
   if (state.liveVoice) stopLiveVoice();
@@ -4440,7 +4431,6 @@ $("newChatBtn").addEventListener("click", newChat);
 $("chatSearch").addEventListener("input", renderHistory);
 $("clearChatBtn").addEventListener("click", function(){
   state.currentId = null; state.currentChat = [];
-  $("suggest").style.display = "";
   renderHistory();
 });
 /* ---------- panels, attach menu, gems, export ---------- */
@@ -4755,7 +4745,9 @@ $("convGo").addEventListener("click", function(){
 });
 renderHistory();
 
-/* ---------- invite-only gate (session only, no code in page) ---------- */
+/* ---------- invite code: Settings > Invite & Data only ----------
+   Owner invite-code management lives inside the Settings page.
+   No separate gate panel, no code in the page, session only. */
 state.inviteHash = null;
 state.gateAttempts = 0;
 function hashInvite(code){
@@ -4764,89 +4756,101 @@ function hashInvite(code){
     for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i) + round; h = Math.imul(h, 16777619); }
   return (h >>> 0).toString(36);
 }
-function gateMessage(text){ $("gateMsg").textContent = text; }
-function showGateForm(which){
-  $("gateSetup").hidden = which !== "setup";
-  $("gateEnter").hidden = which !== "enter";
-  gateMessage("");
+function inviteMsg(text){
+  var m = $("inviteMsg");
+  if (m) m.textContent = text || "";
+}
+function openInviteSettings(){
+  openFunctionPanel("settings");
+  setTimeout(function(){
+    var sec = $("inviteSection");
+    if (sec) sec.scrollIntoView({ block: "start" });
+  }, 60);
 }
 function unlockEngine(welcome){
   document.body.classList.remove("locked");
-  $("gate").hidden = true;
-  $("lockBtn").hidden = false;
-  $("changeCodeBtn").hidden = false;
   state.gateAttempts = 0;
+  var fp = $("panel-function");
+  if (fp) fp.hidden = true;
+  if (typeof goChat === "function") goChat();
   if (welcome) addMsg(welcome, "ai", "invite · unlocked");
   waveAvatar();
 }
 function lockEngine(){
+  if (!state.inviteHash){
+    openInviteSettings();
+    setTimeout(function(){ inviteMsg("Lock korte age invite code set koro — niche Owner setup-e code dao."); }, 120);
+    return;
+  }
   document.body.classList.add("locked");
-  $("gate").hidden = false;
-  $("lockBtn").hidden = true;
-  $("changeCodeBtn").hidden = true;
-  $("codePanel").hidden = true;
-  $("enterCode").value = "";
-  showGateForm(state.inviteHash ? "enter" : "setup");
   avatarSpeakSeq++;
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  setAvatar("idle", "Lock kora ache — API key / invite code dile abar kotha hobe.");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (state.liveVoice && typeof stopLiveVoice === "function") stopLiveVoice();
+  setAvatar("idle", "Lock kora ache — Settings > Invite & Data theke invite code dile abar kotha hobe.");
+  openInviteSettings();
+  setTimeout(function(){ inviteMsg("Lock kora ache. Unlock korte invited member form-e API key / invite code + token dao."); }, 120);
 }
-$("showEnterBtn").addEventListener("click", function(){ showGateForm("enter"); $("enterCode").focus(); });
-$("showSetupBtn").addEventListener("click", function(){ showGateForm("setup"); $("setupCode").focus(); });
-$("gateSetup").addEventListener("submit", function(e){
-  e.preventDefault();
-  var code = $("setupCode").value, code2 = $("setupCode2").value;
-  if (code.length < 4){ gateMessage("API key kompokkhe 4 character hote hobe."); return; }
-  if (code !== code2){ gateMessage("Dui API key milche na — ek-i API key dui bar paste koro."); return; }
-  state.inviteHash = hashInvite(code);
-  $("setupCode").value = ""; $("setupCode2").value = "";
-  unlockEngine("API key / invite code set hoyeche ✓ Full free service unlock.\n\nInvited member-der ei 2-ta dio:\n1. Tomar API key / invite code\n2. Invite token: " + state.inviteHash + "\n\nTara onno device-eo ek-i API key + token diye unlock korte parbe.");
-});
-$("gateEnter").addEventListener("submit", function(e){
-  e.preventDefault();
-  var expected = state.inviteHash || $("enterToken").value.trim();
-  if (!expected){
-    gateMessage("Invite token dao — Shohag API key set korar por token-ta diye dibe.");
-    return;
-  }
-  if (hashInvite($("enterCode").value) === expected){
-    state.inviteHash = expected;
-    $("enterCode").value = ""; $("enterToken").value = "";
-    unlockEngine("Assalamu alaikum! API key / invite code thik ache — full free service unlock ✓");
-    return;
-  }
-  state.gateAttempts++;
-  $("enterCode").value = "";
-  if (state.gateAttempts >= 5){
-    var btn = $("enterBtn");
-    btn.disabled = true;
-    gateMessage("Onek bar bhul API key deoa hoyeche. 30 second por abar try koro.");
-    setTimeout(function(){ btn.disabled = false; state.gateAttempts = 0; gateMessage(""); }, 30000);
-  } else {
-    gateMessage("API key thik na. Shohag-er deoa ek-i API key / invite code-ta thik kore dao.");
-  }
-});
-$("lockBtn").addEventListener("click", lockEngine);
-$("inviteBtn").addEventListener("click", function(){
-  $("gate").hidden = !$("gate").hidden;
-  if (!$("gate").hidden) $("gate").scrollIntoView({ block: "start" });
-});
-$("changeCodeBtn").addEventListener("click", function(){
-  $("codePanel").hidden = !$("codePanel").hidden;
-  if (!$("codePanel").hidden) $("newCode").focus();
-});
-$("cancelCodeBtn").addEventListener("click", function(){ $("codePanel").hidden = true; });
-$("changeCodeForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  var code = $("newCode").value, code2 = $("newCode2").value;
-  if (code.length < 4){ $("codeMsg").textContent = "API key kompokkhe 4 character hote hobe."; return; }
-  if (code !== code2){ $("codeMsg").textContent = "Dui API key milche na — ek-i API key dui bar paste koro."; return; }
-  state.inviteHash = hashInvite(code);
-  $("newCode").value = ""; $("newCode2").value = "";
-  $("codePanel").hidden = true;
-  addMsg("API key / invite code bodlano hoyeche ✓\n\nInvited member-der notun API key ar notun invite token dio:\nInvite token: " + state.inviteHash, "ai", "invite · api key changed");
-});
+function buildInviteSettings(container){
+  container.appendChild(fNote("Chaile nijer API key / invite code set kore Lock chap dile page lock hobe; invited member-ra ek-i API key + invite token diye unlock korbe. Key page-e lekha nai, kothao save-o hoy na, kothao pathano-o hoy na — shudhu invite check-e lage."));
+  var status = fStatus();
+  status.textContent = state.inviteHash ? "Invite code set ache (session)." : "Invite code ekhono set hoyni.";
+  container.appendChild(status);
+  var form = fEl("div", "fform");
+  var setCode = fInput("password", "Nijer API key / invite code paste koro");
+  setCode.autocomplete = "new-password";
+  var setCode2 = fInput("password", "Ek-i code abar paste koro");
+  setCode2.autocomplete = "new-password";
+  form.appendChild(fField(state.inviteHash ? "Notun API key / invite code (bodlau)" : "Owner setup — API key / invite code", setCode));
+  form.appendChild(fField("API key / invite code abar paste koro", setCode2));
+  container.appendChild(form);
+  container.appendChild(fRow([
+    fBtn(state.inviteHash ? "API key bodle dao" : "API key set kore unlock koro", function(){
+      var code = setCode.value, code2 = setCode2.value;
+      if (code.length < 4){ inviteMsg("API key kompokkhe 4 character hote hobe."); return; }
+      if (code !== code2){ inviteMsg("Dui API key milche na — ek-i API key dui bar paste koro."); return; }
+      state.inviteHash = hashInvite(code);
+      setCode.value = ""; setCode2.value = "";
+      unlockEngine("API key / invite code set hoyeche ✓ Full free service unlock.\n\nInvited member-der ei 2-ta dio:\n1. Tomar API key / invite code\n2. Invite token: " + state.inviteHash + "\n\nTara onno device-eo ek-i API key + token diye unlock korte parbe.");
+    }, "primary")
+  ]));
+  var enterForm = fEl("div", "fform");
+  var enterCode = fInput("password", "Shohag-er deoa API key / invite code paste koro");
+  enterCode.autocomplete = "current-password";
+  var enterToken = fInput("text", "Shohag-er deoa invite token lekho");
+  enterToken.autocomplete = "off";
+  enterForm.appendChild(fField("Invited member — API key / invite code", enterCode));
+  enterForm.appendChild(fField("Invite token", enterToken));
+  container.appendChild(enterForm);
+  var enterBtn = fBtn("Unlock koro", function(){
+    var expected = state.inviteHash || enterToken.value.trim();
+    if (!expected){
+      inviteMsg("Invite token dao — Shohag API key set korar por token-ta diye dibe.");
+      return;
+    }
+    if (hashInvite(enterCode.value) === expected){
+      state.inviteHash = expected;
+      enterCode.value = ""; enterToken.value = "";
+      unlockEngine("Assalamu alaikum! API key / invite code thik ache — full free service unlock ✓");
+      return;
+    }
+    state.gateAttempts++;
+    enterCode.value = "";
+    if (state.gateAttempts >= 5){
+      enterBtn.disabled = true;
+      inviteMsg("Onek bar bhul API key deoa hoyeche. 30 second por abar try koro.");
+      setTimeout(function(){ enterBtn.disabled = false; state.gateAttempts = 0; inviteMsg(""); }, 30000);
+    } else {
+      inviteMsg("API key thik na. Shohag-er deoa ek-i API key / invite code-ta thik kore dao.");
+    }
+  });
+  container.appendChild(fRow([
+    enterBtn,
+    fBtn("🔒 Lock", function(){ lockEngine(); })
+  ]));
+  var msg = fStatus();
+  msg.id = "inviteMsg";
+  container.appendChild(msg);
+}
 
 /* ============================================================
    Chat options: Voice · Personal · File · Video · Photo · More
@@ -4984,16 +4988,11 @@ $("chatOptionClose").addEventListener("click", closeChatOption);
 
 /* ---------- Voice ---------- */
 function renderVoiceOption(body){
-  body.appendChild(optNote("Mic diye bolo, voice note record koro, ba engine-er voice reply on/off koro. Mic/record-er jonno browser permission chaibe."));
-  var status = optStatus(state.voiceOn ? "Voice reply ekhon On." : "Voice reply ekhon Off.");
+  body.appendChild(optNote("Mic diye bolo ba voice note record koro. Mic/record-er jonno browser permission chaibe."));
+  var status = optStatus("Voice reply default off — mic diye bolle ba \"voice-e bolo\" bolle voice-e uttor dibo.");
   var recording = !!(state.voiceNoteRecorder && state.voiceNoteRecorder.state === "recording");
   body.appendChild(optGrid([
     ["🎙️ Mic-e bolo", function(){ closeChatOption(); $("micBtn").click(); }],
-    [state.voiceOn ? "🔊 Voice reply: On" : "🔇 Voice reply: Off", function(btn){
-      $("voiceToggle").click();
-      btn.textContent = state.voiceOn ? "🔊 Voice reply: On" : "🔇 Voice reply: Off";
-      status.textContent = state.voiceOn ? "Voice reply On — uttor voice-eo shonabe." : "Voice reply Off.";
-    }],
     [recording ? "⏹️ Voice note stop" : "⏺️ Voice note record", function(btn){
       toggleVoiceNote(btn, status);
     }, recording ? "recording" : ""],
@@ -5194,7 +5193,7 @@ function renderMoreOption(body){
     }],
     ["⏹️ Stop voice", function(){ $("stopVoiceBtn").click(); status.textContent = "Voice thamano holo."; }],
     ["🗑️ Clear chat", function(){ closeChatOption(); $("clearChatBtn").click(); }],
-    ["🔒 Lock", function(){ closeChatOption(); $("lockBtn").click(); }]
+    ["🔒 Lock", function(){ closeChatOption(); lockEngine(); }]
   ]));
   body.appendChild(status);
 }
@@ -7054,11 +7053,7 @@ function renderAvatarPanel(body){
     fBtn("Haat narao", function(){ waveAvatar(); $("avatarStage").scrollIntoView({ block: "center" }); }),
     fBtn("Kotha bolo", function(){ speakText("Assalamu alaikum! Ami Lion Engine. Proshno koro, ami uttor dibo."); }),
     fBtn("Chinta dekhao", function(){ setAvatar("thinking", "Chinta korchi… ektu opekkha koro.", 2200); }),
-    fBtn("Live voice", function(){ goChat(); $("liveVoiceBtn").click(); }),
-    fBtn(state.voiceOn ? "Voice reply: On" : "Voice reply: Off", function(b){
-      $("voiceToggle").click();
-      b.textContent = state.voiceOn ? "Voice reply: On" : "Voice reply: Off";
-    })
+    fBtn("Live voice", function(){ goChat(); $("liveVoiceBtn").click(); })
   ]));
 }
 function renderGemsPanel(body){
@@ -7260,7 +7255,6 @@ function clearAllSessionData(){
   state.lionConnectedAt = "";
   renderMemory(); renderGems(); renderHistory(); updateStats(); renderProfile();
   chatEl.innerHTML = "";
-  $("suggest").style.display = "";
   greet();
 }
 function renderPrivacyPanel(body, fromSettings){
@@ -7282,7 +7276,7 @@ function renderPrivacyPanel(body, fromSettings){
       renderProfile();
       status.textContent = "Personal info clear holo.";
     }),
-    fBtn("Invite / App lock", function(){ $("inviteBtn").click(); $("gate").scrollIntoView({ block: "start" }); }),
+    fBtn("Invite / App lock", function(){ openInviteSettings(); }),
     fBtn("Sob session data clear", function(){
       clearAllSessionData();
       status.textContent = "Sob session data clear holo ✓";
@@ -7297,11 +7291,7 @@ function renderAssistantPanel(body, fromSettings){
   body.appendChild(fRow([
     fBtn("Lion live voice start", function(){ goChat(); $("liveVoiceBtn").click(); }, "primary"),
     fBtn("Mic-e bolo", function(){ goChat(); $("micBtn").click(); }),
-    fBtn("Voice options", function(){ goChat(); openChatOption("voice"); }),
-    fBtn(state.voiceOn ? "Voice reply: On" : "Voice reply: Off", function(b){
-      $("voiceToggle").click();
-      b.textContent = state.voiceOn ? "Voice reply: On" : "Voice reply: Off";
-    })
+    fBtn("Voice options", function(){ goChat(); openChatOption("voice"); })
   ]));
 }
 function renderFeedbackPanel(body){
@@ -7422,15 +7412,18 @@ function renderSettingsPanel(body){
   engine.appendChild(form);
   engine.appendChild(fNote(wisdomStatsText()));
   engine.appendChild(fRow([
-    fBtn(state.voiceOn ? "🔊 Voice reply: On" : "🔇 Voice reply: Off", function(b){
-      $("voiceToggle").click();
-      b.textContent = state.voiceOn ? "🔊 Voice reply: On" : "🔇 Voice reply: Off";
-    }),
     fBtn(state.traceOn ? "Reasoning: On" : "Reasoning: Off", function(b){
       $("traceToggle").click();
       b.textContent = state.traceOn ? "Reasoning: On" : "Reasoning: Off";
     })
   ]));
+
+  /* 1b · Safety, login & Google */
+  listGroup(section("Safety, Login & Google"), [
+    ["personal", "Login & profile — PIN lock", "login"],
+    ["link", "Gmail / Google options", "google-options"],
+    ["shield", "Safety & privacy lock", "safety"]
+  ]);
 
   /* 2 · Connectors & account */
   listGroup(section("Connectors & Account"), [
@@ -7502,21 +7495,12 @@ function renderSettingsPanel(body){
 
   /* 8 · Invite & data */
   var invite = section("Invite & Data");
+  invite.id = "inviteSection";
   listGroup(invite, [
     ["gift", "Redeem referral code", "referral"],
     ["lock", "Data controls", "data-controls"]
   ]);
-  invite.appendChild(fRow([
-    fBtn("🔐 Invite / API key", function(){ $("inviteBtn").click(); $("gate").scrollIntoView({ block: "start" }); }),
-    fBtn("API key / invite code bodlau", function(){
-      if (state.inviteHash){ $("changeCodeBtn").click(); $("codePanel").scrollIntoView({ block: "start" }); }
-      else { $("inviteBtn").click(); $("gate").scrollIntoView({ block: "start" }); }
-    }),
-    fBtn("🔒 Lock", function(){
-      if (state.inviteHash) $("lockBtn").click();
-      else { $("inviteBtn").click(); $("gate").scrollIntoView({ block: "start" }); }
-    })
-  ]));
+  buildInviteSettings(invite);
   var saveStatus = fStatus();
   saveStatus.className = "fstatus data-save-status";
   invite.appendChild(fNote("Sob data save rakhte brain save file download kore rakho — chat, memory, notebook, Gem, personal, settings sob thakbe. Page bondho korar age save na korle session data muche jabe. Ek-i file My Lion ar AI Engine duitatei import hobe."));
@@ -7555,7 +7539,7 @@ function renderConnectorsPanel(body){
       fBtn("⬆ Save file import", function(){ $("importFile").click(); })
     ]),
     fCard("Invite / API key", state.inviteHash ? "Invite code set ache (session)." : "Invite code ekhono set hoyni.", [
-      fBtn("Invite setup", function(){ $("inviteBtn").click(); $("gate").scrollIntoView({ block: "start" }); })
+      fBtn("Invite setup", function(){ openInviteSettings(); })
     ]),
     fCard("Studios", "Photo, Video, Coding, Canvas, Image, Research.", [
       fBtn("Skills", function(){ openFunctionPanel("skills"); })
@@ -7618,11 +7602,8 @@ function renderCredentialsPanel(body){
   settingsBack(body);
   body.appendChild(fGrid([
     fCard("Invite / API key", state.inviteHash ? "Set ache — key value dekha jabe na, save-o hoy na." : "Ekhono set hoyni.", [
-      fBtn("Invite setup", function(){ $("inviteBtn").click(); $("gate").scrollIntoView({ block: "start" }); }, "primary"),
-      fBtn("Key bodlau", function(){
-        if (state.inviteHash) $("changeCodeBtn").click();
-        else { $("inviteBtn").click(); $("gate").scrollIntoView({ block: "start" }); }
-      })
+      fBtn("Invite setup", function(){ openInviteSettings(); }, "primary"),
+      fBtn("Key bodlau", function(){ openInviteSettings(); })
     ]),
     fCard("Password / OTP / Card", "Egula ekhane rakha hobe na. Keu chaileo chat-e dio na.", []),
     fCard("App lock", "Invite code set kore Lock chap dile page lock hobe.", [
@@ -7738,16 +7719,13 @@ function renderAppLockPanel(body){
   var status = fStatus(state.inviteHash ? "App lock code set ache." : "App lock code ekhono set hoyni.");
   body.appendChild(fNote("Nijer API key / invite code set kore Lock chap dile page lock hobe. Invited member-ra ek-i key + invite token diye unlock korbe."));
   body.appendChild(fRow([
-    fBtn("Invite / API key setup", function(){
-      $("inviteBtn").click();
-      $("gate").scrollIntoView({ block: "start" });
-    }, "primary"),
+    fBtn("Invite / API key setup", function(){ openInviteSettings(); }, "primary"),
     fBtn("Key bodlau", function(){
-      if (state.inviteHash) $("changeCodeBtn").click();
+      if (state.inviteHash) openInviteSettings();
       else status.textContent = "Age invite code set koro.";
     }),
     fBtn("🔒 Lock koro", function(){
-      if (state.inviteHash) $("lockBtn").click();
+      if (state.inviteHash) lockEngine();
       else status.textContent = "Lock korte age invite code set koro.";
     })
   ]));
@@ -8146,7 +8124,7 @@ function collectDataSave(){
     notifications: state.notifications || { enabled: true, voice: false },
     theme: state.theme || "system",
     mode: state.mode || "fast",
-    voiceOn: !!state.voiceOn, traceOn: state.traceOn !== false,
+    traceOn: state.traceOn !== false,
     voiceLang: state.voiceLang || "bn-BD",
     messages: state.messages || 0, toolRuns: state.toolRuns || 0,
     lastAnswer: _dsStr(state.lastAnswer),
@@ -8319,12 +8297,6 @@ function importDataObject(data){
     if ($("modeSelect")) $("modeSelect").value = main.mode;
     if ($("chatModeSelect")) $("chatModeSelect").value = main.mode;
   }
-  if (typeof main.voiceOn === "boolean"){
-    state.voiceOn = main.voiceOn;
-    var vt = $("voiceToggle");
-    if (vt){ vt.setAttribute("aria-pressed", String(state.voiceOn));
-             vt.textContent = state.voiceOn ? "Voice: On" : "Voice: Off"; }
-  }
   if (typeof main.traceOn === "boolean"){
     state.traceOn = main.traceOn;
     var tt = $("traceToggle");
@@ -8492,7 +8464,10 @@ var FUNCTION_PANELS = {
   "settings-assistant": ["Default assistant", "Phone assistant · Lion live voice", function(body){ renderAssistantPanel(body, true); }],
   "home-screen": ["Add to home screen", "Install steps", renderHomeScreenPanel],
   "referral": ["Redeem referral code", "Code save · Lion Pro", renderReferralPanel],
-  "data-controls": ["Data controls", "Export · clear · privacy", function(body){ renderPrivacyPanel(body, true); }]
+  "data-controls": ["Data controls", "Export · clear · privacy", function(body){ renderPrivacyPanel(body, true); }],
+  "login": ["Login & profile", "PIN lock · profile · sign out", renderLoginPanel],
+  "google-options": ["Gmail / Google options", "Continue with Google · Gmail · Drive", renderGooglePanel],
+  "safety": ["Safety & privacy lock", "Personal data guard · export safety", renderSafetyPanel]
 };
 function openFunctionPanel(name){
   var panel = FUNCTION_PANELS[name] || FUNCTION_PANELS.help;
@@ -8507,7 +8482,7 @@ function openFunctionPanel(name){
   openPanel("panel-function", true);
 }
 
-/* ===== Wisdom Core: best in-page engine training =====
+/* ===== Professional Core: best in-page engine training =====
    Internal training (not displayed as a list): step-by-step thinking,
    decision-making, problem solving, learning from mistakes, clear
    professional speaking, and honest unknown handling. This is an
@@ -8657,8 +8632,8 @@ var WISDOM_QA = [
  "Neural network holo computer-er sajano onek choto hisab-er layer, ja data theke pattern shikhe. Manusher mostishko theke dharona neoa, kintu sotti mostishko na. Boro model-e emon onek layer thake.",
  "A neural network is many layers of small calculations that learn patterns from data. The idea is inspired by the brain, but it is not a real brain. Big models have many such layers."],
 ["boro trained model|trained model kivabe|llm ki|large language model",
- "Boro trained model banate onek data, onek computer power ar lomba training lage. Model shobdo-r pattern shikhe uttor sajay. Ami page-er vitore chola Wisdom Core rule engine, boro trained model na — tai ja jani sothik bolbo, ja jani na baniye bolbo na.",
- "A big trained model needs huge data, computer power, and long training. It learns word patterns to form answers. I am an in-page Wisdom Core rule engine, not a big trained model, so I answer what I know and do not invent the rest."],
+ "Boro trained model banate onek data, onek computer power ar lomba training lage. Model shobdo-r pattern shikhe uttor sajay. Ami page-er vitore chola Professional Core rule engine, boro trained model na — tai ja jani sothik bolbo, ja jani na baniye bolbo na.",
+ "A big trained model needs huge data, computer power, and long training. It learns word patterns to form answers. I am an in-page Professional Core rule engine, not a big trained model, so I answer what I know and do not invent the rest."],
 ["internet kivabe kaj|internet ki|internet mane",
  "Internet holo prithibir computer-gular jora lagano boro network. Tumi website khulle tomar device server-er kach theke tothyo chay, server pathiye dey. Ei asha-jaoa khub druto hoy bole live mone hoy.",
  "The internet is a huge network connecting computers worldwide. When you open a website, your device asks a server for data and the server sends it back, very fast."],
@@ -8768,7 +8743,7 @@ function wisdomCounts(){
 }
 function wisdomStatsText(){
   var w = wisdomCounts();
-  return "Wisdom Core — Best Engine: " + w.phraseLangs + " bhashar kotha, " +
+  return "Professional Core v24 — Best Engine: " + w.phraseLangs + " bhashar kotha, " +
     w.countries + " desher rajdhani/mudra/bhasha/mohadesh, " + w.totalQA +
     "+ sotti uttor deoa jay emon Q&A. Chat-e bolo: \"siddhanto nite parchi na\", " +
     "\"somossa holo ... upay dao\", ba \"tumi kivabe chinta koro\".";
@@ -8777,7 +8752,7 @@ function wisdomResult(text, intent, conf, detail, raw){
   var lang = detectLang(raw);
   return { text: text, intent: intent, conf: conf, layer: "reason", tool: false,
     steps: [["Input bujhlam", "\"" + raw.trim() + "\" — language: " + (LANG_NAMES[lang] || lang)],
-            ["Wisdom Core", detail],
+            ["Professional Core", detail],
             ["Uttor banano holo", "Step by step chinta kore, tothyo ar dharona alada rekhe uttor sajano holo."]] };
 }
 function wisdomLang(raw){
@@ -8807,16 +8782,16 @@ function wisdomRemember(topic, text){
 }
 function wisdomModelAnswer(raw, lang){
   var w = wisdomCounts();
-  var bl = "Ami Lion Engine Wisdom Core — Shohag-er best in-page AI engine. Boro company-r moto trained model na, server ba API diyeo choli na; kintu amake shikhano hoyeche kivabe chinta korte hoy, siddhanto nite hoy, somossa bhenge somadhan korte hoy, bhul theke shikhte hoy, ar porishkar professional bhashay kotha bolte hoy.\n\n" +
+  var bl = "Ami Lion Engine Professional Core — Shohag-er best in-page AI engine. Boro company-r moto trained model na, server ba API diyeo choli na; kintu amake shikhano hoyeche kivabe chinta korte hoy, siddhanto nite hoy, somossa bhenge somadhan korte hoy, bhul theke shikhte hoy, ar porishkar professional bhashay kotha bolte hoy.\n\n" +
     "Ja jani:\n• " + w.phraseLangs + " bhashar sadharon kotha (" + w.phraseQA + " phrase)\n• " + w.countries + " desher rajdhani, mudra, bhasha ar mohadesh — " + w.countryLang + " desher bhasha-i ache\n• " + w.elements + " element, " + w.animals + " prani, " + w.words + " shobdo (8 bhashay), Bangladesh-er " + w.districts + " jela\n• " + w.totalQA + "+ sotti uttor deoa jay emon Q&A (" + w.baseQA + " general Q&A 8 bhashay, " + w.wisdomQA + " wisdom Q&A, " + w.expertQA + " expert Q&A, " + w.updateQA + " update Q&A, baki desh/element/prani/shobdo/jela table theke)\n• Professional lekha, kotha bola, novel/drama/comedy/manhwa, coding, photo/video edit, brain save file\n\n" +
     "Ja jani na, baniye bolbo na — shikhiye dile mone rakhbo: \"Shikho: proshno = uttor\". Try koro: \"siddhanto nite parchi na\", \"somossa holo taka kom, upay dao\", \"Kenya er bhasha ki?\"";
-  var en = "I am the Lion Engine Wisdom Core — Shohag's best in-page AI engine. I am not a big trained model and I do not run on a server or API; but I have been taught how to think step by step, make decisions, break problems into solutions, learn from mistakes, and speak in clear professional language.\n\n" +
+  var en = "I am the Lion Engine Professional Core — Shohag's best in-page AI engine. I am not a big trained model and I do not run on a server or API; but I have been taught how to think step by step, make decisions, break problems into solutions, learn from mistakes, and speak in clear professional language.\n\n" +
     "What I know:\n• Common phrases in " + w.phraseLangs + " languages (" + w.phraseQA + " phrases)\n• Capital, currency, language and continent for " + w.countries + " countries — language records for all " + w.countryLang + "\n• " + w.elements + " elements, " + w.animals + " animals, " + w.words + " words in 8 languages, " + w.districts + " Bangladesh districts\n• " + w.totalQA + "+ truly answerable Q&A (" + w.baseQA + " general Q&A in 8 languages, " + w.wisdomQA + " wisdom Q&A, " + w.expertQA + " expert Q&A, " + w.updateQA + " update Q&A, the rest from the country/element/animal/word/district tables)\n• Professional writing and speaking, novels/drama/comedy/manhwa, coding, photo/video editing, brain save file\n\n" +
     "If I do not know something, I will not invent it — teach me and I will remember: \"Shikho: question = answer\".";
   var text = pick(lang, en, bl, bl);
   wisdomRemember("wisdom core", text);
   return wisdomResult(text, "wisdom-model", 96,
-    "Wisdom Core identity, real counts from tables, honest limits.", raw);
+    "Professional Core identity, real counts from tables, honest limits.", raw);
 }
 function wisdomThinkAnswer(raw, lang){
   var bl = "**Ami kivabe chinta kori**\n\n1. **Proshno bujhi** — tumi sotti ki jante chao, kon bhashay bolcho.\n2. **Tothyo ar dharona alada kori** — ja jani seta boli, ja jani na banai na.\n3. **Somossa bhangi** — boro jinish choto bhage bhag kori.\n4. **Upay tulona kori** — labh, khoroch, somoy ar risk dekhi.\n5. **Porishkar uttor sajai** — shohoj, professional bhashay, step by step.\n6. **Bhul theke shikhi** — tumi shikhiye dile mone rakhi, porer bar setai boli.\n\nChaile ekta somossa dao, ami ei niyome bhenge somadhan sajiye dibo.";
@@ -8824,7 +8799,7 @@ function wisdomThinkAnswer(raw, lang){
   var text = pick(lang, en, bl, bl);
   wisdomRemember("chinta", text);
   return wisdomResult(text, "wisdom-thinking", 95,
-    "Step-by-step thinking rules of the Wisdom Core.", raw);
+    "Step-by-step thinking rules of the Professional Core.", raw);
 }
 function wisdomDecisionAnswer(raw, lang){
   var n = norm(raw);
@@ -8968,9 +8943,9 @@ function wisdomUnknown(raw, result){
     "Eta ami ekhono sothik bhabe jani na, tai baniye bolbo na. Ekta proshno: " + clarifyBl + "?\nBa amake shikhiye dao, mone rakhbo:\n\"Shikho: " + raw.trim().replace(/\?+$/, "") + " = tomar uttor\"");
   result.text = text;
   result.conf = 35;
-  if (result.steps && !result.steps.some(function(s){ return s[0] === "Wisdom Core"; }))
+  if (result.steps && !result.steps.some(function(s){ return s[0] === "Professional Core"; }))
     result.steps.splice(Math.max(1, result.steps.length - 1), 0,
-      ["Wisdom Core", "Match pai ni — guess na kore ekta clarifying proshno korlam."]);
+      ["Professional Core", "Match pai ni — guess na kore ekta clarifying proshno korlam."]);
   return result;
 }
 var _wisdomPrevRunEngine = runEngine;
@@ -8992,13 +8967,13 @@ runEngine = function(raw){
       return wisdomUnknown(raw, result);
     }
     if (result && result.text){
-      if (result.intent === "help" && result.text.indexOf("Wisdom Core") === -1)
-        result.text += "\n• Wisdom Core — \"siddhanto nite parchi na\", \"somossa holo ... upay dao\", \"tumi kivabe chinta koro\", \"mon kharap hole ki korbo\"";
+      if (result.intent === "help" && result.text.indexOf("Professional Core") === -1)
+        result.text += "\n• Professional Core — \"siddhanto nite parchi na\", \"somossa holo ... upay dao\", \"tumi kivabe chinta koro\", \"mon kharap hole ki korbo\"";
       var trivial = ["greeting","thanks","goodbye","teach","remember","password","forget"];
       if (result.steps && trivial.indexOf(result.intent) === -1 &&
-          !result.steps.some(function(s){ return s[0] === "Wisdom Core"; }))
+          !result.steps.some(function(s){ return s[0] === "Professional Core"; }))
         result.steps.splice(Math.max(1, result.steps.length - 1), 0,
-          ["Wisdom Core", "Proshno bujhe, tothyo ar dharona alada kore, porishkar uttor sajano holo."]);
+          ["Professional Core", "Proshno bujhe, tothyo ar dharona alada kore, porishkar uttor sajano holo."]);
     }
   }catch(e){}
   return result;
@@ -10110,22 +10085,22 @@ runEngine = function(raw){
 };
 
 
-/* ===== Lion Professional Core v19: improved model core + more training =====
+/* ===== Lion Professional Core v24: improved model core + more training =====
    Honest scope: in-page rule/intent engine (no live API, no trained weights).
-   v19 adds: rotating "I am Lion" identity answers (more variants, more
+   v24 adds: rotating "I am Lion" identity answers (more variants, more
    phrasings), version/model-core answers, and extra professional training
    pairs folded into the dataset index. */
-var LION_PRO_CORE = { version: "v19", name: "Lion Professional Core", owner: "Shohag" };
+var LION_PRO_CORE = { version: "v24", name: "Lion Professional Core", owner: "Shohag" };
 
 var LION_PRO_TRAINING = [
-  ["app er nam ki", "I am Lion. Amar app-er nam Lion — Shohag-er personal AI. Ei engine side-ta Lion Engine Core (AI Engine), Professional Core v20.", "identity", "banglish"],
+  ["app er nam ki", "I am Lion. Amar app-er nam Lion — Shohag-er personal AI. Ei engine side-ta Lion Engine Core (AI Engine), Professional Core v24.", "identity", "banglish"],
   ["ei app tar nam ki", "I am Lion. Ei app-tar nam Lion — My Lion ar Lion Engine ek-i poribar, Shohag-er jonno banano.", "identity", "banglish"],
   ["what is this app called", "I am Lion. This app is called Lion — Shohag's personal AI, with the Lion Engine Core (AI Engine) inside.", "identity", "english"],
-  ["এই অ্যাপের নাম কী", "I am Lion. এই অ্যাপের নাম Lion — Shohag-এর personal AI। ভিতরে আছে Lion Engine Core (AI Engine), Professional Core v20।", "identity", "bangla"],
+  ["এই অ্যাপের নাম কী", "I am Lion. এই অ্যাপের নাম Lion — Shohag-এর personal AI। ভিতরে আছে Lion Engine Core (AI Engine), Professional Core v24।", "identity", "bangla"],
   ["tomar malik ke", "Amar malik Shohag. Ami Lion — Shohag-er personal AI, tar jonnoi banano.", "identity", "banglish"],
   ["who is your owner", "My owner is Shohag. I am Lion — his personal AI.", "identity", "english"],
-  ["new version ki", "Professional Core v19 esheche — all upgrade ar learning: 130 notun Q&A, 60 notun word, aro bhashar phrase, aro entertainment, ar clean chat (lomba welcome lekha delete). App-er nam jante chaile I am Lion uttor. Ami page-er vitore chola in-page engine, live API ba boro trained model na.", "model", "banglish"],
-  ["what is new in this version", "Professional Core v19: all upgrades and learning — 130 new Q&A, 60 new words, more language phrases, more entertainment, and a clean chat opening (the long welcome text is deleted). I am Lion identity answers remain. I run inside this page — no live API, not a big trained model.", "model", "english"],
+  ["new version ki", "Professional Core v24 esheche — spoken-language learning (kotha bola shikha: dokan, porichoy, sahajjo, biday), voice reply default off (mic diye bolle ba voice-e bolo bollei bolbo), safety + PIN login, ar sob audit fix. App-er nam jante chaile I am Lion uttor. Ami page-er vitore chola in-page engine, live API ba boro trained model na.", "model", "banglish"],
+  ["what is new in this version", "Professional Core v24: spoken-language learning (how to speak in real situations — shopping, introductions, asking for help, goodbyes), voice replies off by default (I speak only when you use the mic or ask for voice), safety + PIN login, and audit fixes. I am Lion identity answers remain. I run inside this page — no live API, not a big trained model.", "model", "english"],
   ["professional core ki", "Professional Core holo Lion Engine-er improved model core — porishkar professional uttor, identity rule (I am Lion), training dataset matching ar tool routing ek jaigai sajano. Eta in-page rule engine, server ba API diye chole na.", "model", "banglish"],
   ["professional hobo kivabe", "Professional hote: 1) somoy moto kaj sesh koro, 2) porishkar vabe kotha bolo, 3) kotha dile rakho, 4) vul hole sikar kore thik koro, 5) protidin notun kichu shikho. Choto kaj-eo jotno nile manush biswas kore.", "professional", "banglish"],
   ["how to be professional at work", "Be professional: 1) finish on time, 2) communicate clearly and briefly, 3) keep your word, 4) admit mistakes and fix them, 5) learn something new every day. Reliability builds trust.", "professional", "english"],
@@ -10154,7 +10129,7 @@ try {
    Every variant starts with the owner's rule: I am Lion. */
 var LION_IDENTITY_ANSWERS = {
   en: [
-    "I am Lion.\n\nMy app name is Lion — Shohag's personal AI. This side of me is the Lion Engine Core (AI Engine), now on Professional Core v20. My Lion and Lion Engine are one family.",
+    "I am Lion.\n\nMy app name is Lion — Shohag's personal AI. This side of me is the Lion Engine Core (AI Engine), now on Professional Core v24. My Lion and Lion Engine are one family.",
     "I am Lion.\n\nYou are talking to Lion, Shohag's own AI app. I answer questions, run tools, write professionally, and remember what you teach me.",
     "I am Lion.\n\nLion is the name — Shohag's personal artificial intelligence. Ask me anything in Bangla, Banglish or English.",
     "I am Lion.\n\nThis app is Lion. Inside it runs the Lion Engine Core: questions, maths, tools, stories, professional writing and code help, all in this page.",
@@ -10162,7 +10137,7 @@ var LION_IDENTITY_ANSWERS = {
     "I am Lion.\n\nLion — one app, two sides: My Lion for chat and Lion Engine for the core. Both belong to Shohag."
   ],
   bl: [
-    "I am Lion.\n\nAmar app-er nam Lion — Shohag-er personal AI. Ei side-ta Lion Engine Core (AI Engine), ekhon Professional Core v20. My Lion ar Lion Engine ek-i poribar.",
+    "I am Lion.\n\nAmar app-er nam Lion — Shohag-er personal AI. Ei side-ta Lion Engine Core (AI Engine), ekhon Professional Core v24. My Lion ar Lion Engine ek-i poribar.",
     "I am Lion.\n\nTumi Lion-er sathe kotha bolcho — Shohag-er nijer AI app. Proshner uttor di, tool chalai, professional lekha banai, ar ja shikhabe mone rakhi.",
     "I am Lion.\n\nNam Lion — Shohag-er personal artificial intelligence. Bangla, Banglish ba English-e ja iccha jiggesh koro.",
     "I am Lion.\n\nEi app-tar nam Lion. Vitore chole Lion Engine Core: proshno, hisab, tool, golpo, professional lekha ar code help — sob ei page-ei.",
@@ -10170,7 +10145,7 @@ var LION_IDENTITY_ANSWERS = {
     "I am Lion.\n\nLion — ek app, dui side: chat-er jonno My Lion, core-er jonno Lion Engine. Duitai Shohag-er."
   ],
   bn: [
-    "I am Lion.\n\nআমার app-এর নাম Lion — Shohag-এর personal AI। এই side-টা Lion Engine Core (AI Engine), এখন Professional Core v20। My Lion আর Lion Engine একই পরিবার।",
+    "I am Lion.\n\nআমার app-এর নাম Lion — Shohag-এর personal AI। এই side-টা Lion Engine Core (AI Engine), এখন Professional Core v24। My Lion আর Lion Engine একই পরিবার।",
     "I am Lion.\n\nতুমি Lion-এর সঙ্গে কথা বলছো — Shohag-এর নিজের AI app। প্রশ্নের উত্তর দিই, tool চালাই, professional লেখা বানাই, আর যা শেখাবে মনে রাখি।",
     "I am Lion.\n\nনাম Lion — Shohag-এর personal artificial intelligence। বাংলা, Banglish বা English-এ যা ইচ্ছা জিজ্ঞেস করো।",
     "I am Lion.\n\nএই app-টার নাম Lion। ভিতরে চলে Lion Engine Core: প্রশ্ন, হিসাব, tool, গল্প, professional লেখা আর code help — সব এই page-এই।",
@@ -10183,7 +10158,7 @@ function lionProResult(text, intent, detail, raw){
   var lang = detectLang(raw);
   return { text: text, intent: intent, conf: 98, layer: "understand", tool: false,
     steps: [["Input bujhlam", "\"" + raw.trim() + "\" — language: " + (LANG_NAMES[lang] || lang)],
-            ["Professional Core v20", detail],
+            ["Professional Core v24", detail],
             ["Uttor banano holo", "Identity rule mene sajano holo: I am Lion."]] };
 }
 function lionProIdentity(raw){
@@ -10223,11 +10198,11 @@ function lionProVersion(raw){
   if (!hit) return null;
   var lang = detectLang(raw);
   var text = pick(lang,
-    "Lion Professional Core v19 is running.\n\n• All upgrade + learning pack: 130 new Q&A (science, history, geography, health, tech, business, professional, wisdom, languages, entertainment)\n• 60 new vocabulary words + more phrases in many languages + 6 new entertainment items\n• Clean chat opening — the long welcome text is deleted; avatar, name and chat box only\n• Improved model core: identity rule (I am Lion), version answers, cleaner routing\n• More training: " + TRAIN_DATASET.length + " Q&A pairs + " + TRAIN_VOCAB.length + " Banglish word mappings loaded\n• Professional answers for work, interview, customer and time management\n\nHonestly: I am an in-page rule/intent engine — no live API and not a big trained model. What I know, I answer; what I do not, I will not invent.",
-    "Lion Professional Core v19 cholche.\n\n• All upgrade + learning pack: 130 notun Q&A (biggan, itihas, bhugol, sastho, tech, business, professional, wisdom, bhasha, entertainment)\n• 60 notun word + onek bhashay aro phrase + 6 notun entertainment item\n• Clean chat — lomba welcome lekha delete; avatar, naam ar chat box-i dekhabe\n• Improved model core: identity rule (I am Lion), version uttor, porishkar routing\n• Aro training: " + TRAIN_DATASET.length + "-ta Q&A + " + TRAIN_VOCAB.length + "-ta Banglish word mapping load hoyeche\n• Kaj, interview, customer ar time management niye professional uttor\n\nSotti kotha: ami page-er vitore chola rule/intent engine — live API nai, boro trained model-o na. Ja jani bolbo, ja jani na baniye bolbo na.",
-    "Lion Professional Core v19 চলছে।\n\n• All upgrade + learning pack: 130 নতুন Q&A (বিজ্ঞান, ইতিহাস, ভূগোল, স্বাস্থ্য, tech, business, professional, wisdom, ভাষা, entertainment)\n• 60 নতুন word + অনেক ভাষায় আরও phrase + 6 নতুন entertainment item\n• Clean chat — লম্বা welcome লেখা delete; avatar, নাম আর chat box-ই দেখাবে\n• Improved model core: identity rule (I am Lion), version উত্তর, পরিষ্কার routing\n• আরও training: " + TRAIN_DATASET.length + "-টা Q&A + " + TRAIN_VOCAB.length + "-টা Banglish word mapping load হয়েছে\n• কাজ, interview, customer আর time management নিয়ে professional উত্তর\n\nসত্যি কথা: আমি page-এর ভিতরে চলা rule/intent engine — live API নেই, বড় trained model-ও না। যা জানি বলবো, যা জানি না বানিয়ে বলবো না।");
-  return lionProResult(text, "professional-core-v19",
-    "Professional Core v19 status: " + TRAIN_DATASET.length + " Q&A, " + TRAIN_VOCAB.length + " vocabulary mapping.", raw);
+    "Lion Professional Core v24 is running.\n\n• All upgrade + learning pack: 130 new Q&A (science, history, geography, health, tech, business, professional, wisdom, languages, entertainment)\n• 60 new vocabulary words + more phrases in many languages + 6 new entertainment items\n• Clean chat opening — the long welcome text is deleted; avatar, name and chat box only\n• Improved model core: identity rule (I am Lion), version answers, cleaner routing\n• More training: " + TRAIN_DATASET.length + " Q&A pairs + " + TRAIN_VOCAB.length + " Banglish word mappings loaded\n• Professional answers for work, interview, customer and time management\n\nHonestly: I am an in-page rule/intent engine — no live API and not a big trained model. What I know, I answer; what I do not, I will not invent.",
+    "Lion Professional Core v24 cholche.\n\n• All upgrade + learning pack: 130 notun Q&A (biggan, itihas, bhugol, sastho, tech, business, professional, wisdom, bhasha, entertainment)\n• 60 notun word + onek bhashay aro phrase + 6 notun entertainment item\n• Clean chat — lomba welcome lekha delete; avatar, naam ar chat box-i dekhabe\n• Improved model core: identity rule (I am Lion), version uttor, porishkar routing\n• Aro training: " + TRAIN_DATASET.length + "-ta Q&A + " + TRAIN_VOCAB.length + "-ta Banglish word mapping load hoyeche\n• Kaj, interview, customer ar time management niye professional uttor\n\nSotti kotha: ami page-er vitore chola rule/intent engine — live API nai, boro trained model-o na. Ja jani bolbo, ja jani na baniye bolbo na.",
+    "Lion Professional Core v24 চলছে।\n\n• All upgrade + learning pack: 130 নতুন Q&A (বিজ্ঞান, ইতিহাস, ভূগোল, স্বাস্থ্য, tech, business, professional, wisdom, ভাষা, entertainment)\n• 60 নতুন word + অনেক ভাষায় আরও phrase + 6 নতুন entertainment item\n• Clean chat — লম্বা welcome লেখা delete; avatar, নাম আর chat box-ই দেখাবে\n• Improved model core: identity rule (I am Lion), version উত্তর, পরিষ্কার routing\n• আরও training: " + TRAIN_DATASET.length + "-টা Q&A + " + TRAIN_VOCAB.length + "-টা Banglish word mapping load হয়েছে\n• কাজ, interview, customer আর time management নিয়ে professional উত্তর\n\nসত্যি কথা: আমি page-এর ভিতরে চলা rule/intent engine — live API নেই, বড় trained model-ও না। যা জানি বলবো, যা জানি না বানিয়ে বলবো না।");
+  return lionProResult(text, "professional-core-v24",
+    "Professional Core v24 status: " + TRAIN_DATASET.length + " Q&A, " + TRAIN_VOCAB.length + " vocabulary mapping.", raw);
 }
 var _lionProPrevRunEngine = runEngine;
 runEngine = function(raw){
@@ -10246,14 +10221,14 @@ runEngine = function(raw){
     }
   } catch (e) {}
   try {
-    if (result && result.intent === "help" && result.text && result.text.indexOf("Professional Core v20") === -1)
-      result.text += "\n• Professional Core v20 — \"app er nam ki\" bolle I am Lion, \"new version ki\" bolle v20-er khobor, \"speed test koro\" bolle speed map";
+    if (result && result.intent === "help" && result.text && result.text.indexOf("Professional Core v24") === -1)
+      result.text += "\n• Professional Core v24 — \"app er nam ki\" bolle I am Lion, \"new version ki\" bolle v24-er khobor, \"speed test koro\" bolle speed map";
   } catch (e) {}
   return result;
 };
 
 
-/* ===== Lion Professional Core v19: all upgrade + learning pack =====
+/* ===== Lion Professional Core v24: all upgrade + learning pack =====
    130 new Q&A + 60 vocabulary words + 4 many-language phrases +
    6 entertainment items, folded into the existing indexes.
    Clean chat opening: the long welcome text is deleted.
@@ -10279,21 +10254,21 @@ try {
   TRAIN_INDEX.forEach(function(it){
     it.tokens.forEach(function(t){ TRAIN_DF[t] = (TRAIN_DF[t] || 0) + 1; });
   });
-  if (typeof LION_PRO_CORE !== "undefined") LION_PRO_CORE.version = "v19";
+  if (typeof LION_PRO_CORE !== "undefined") LION_PRO_CORE.version = "v24";
 } catch (e) {}
 
 function lionV19Summary(raw){
   var n = norm(raw);
-  if (!/(notun ki shikhle|ki ki shikhle|upgrade ki|all upgrade|learning pack|v19|notun learning|ki ki notun shikhle|what did you learn|new learning)/.test(n)) return null;
+  if (!/(notun ki shikhle|ki ki shikhle|upgrade ki|all upgrade|learning pack|v2[04]|v19|notun learning|ki ki notun shikhle|what did you learn|new learning)/.test(n)) return null;
   if (/(likho|write|essay|email|letter)/.test(n)) return null;
   var lang = detectLang(raw);
   var ent = (typeof ENT_ITEMS !== "undefined") ? ENT_ITEMS.length : 0;
   var text = pick(lang,
-    "I am Lion — Professional Core v19, all upgrade + learning done ✓\n\n• 130 new Q&A learned: science, history, geography, Bangladesh, health, tech/coding, business/money, professional life, wisdom/decisions, languages, entertainment, safety\n• 60 new vocabulary words (try: \"siddhanto mane ki\", \"sanchoy er english ki\")\n• More phrases in many languages (try: \"sob bhashay please kivabe bole\")\n• 6 new entertainment items — library now has " + ent + " items (\"novel dao\", \"comedy dao\")\n• Clean chat opening — the long welcome text is deleted\n• Total training now: " + TRAIN_DATASET.length + " Q&A + " + TRAIN_VOCAB.length + " vocabulary mappings\n\nTry: \"siddhanto nite parchi na\", \"business shuru korbo kivabe\", \"octopus er koyta hridoy ache\", \"interview te ki bolbo\".\n\nHonestly: I am an in-page rule/intent engine — no live API, not a big trained model. What I know, I answer; what I do not, I will not invent.",
-    "I am Lion — Professional Core v19, all upgrade + learning sesh ✓\n\n• 130 notun Q&A shikhlam: biggan, itihas, bhugol, Bangladesh, sastho, tech/coding, business/taka, professional jibon, wisdom/siddhanto, bhasha, entertainment, safety\n• 60 notun word (try koro: \"siddhanto mane ki\", \"sanchoy er english ki\")\n• Onek bhashay aro phrase (try koro: \"sob bhashay please kivabe bole\")\n• 6 notun entertainment item — library-te ekhon " + ent + "ta item (\"novel dao\", \"comedy dao\")\n• Clean chat — lomba welcome lekha delete kore diyechi\n• Mot training ekhon: " + TRAIN_DATASET.length + " Q&A + " + TRAIN_VOCAB.length + " word mapping\n\nTry koro: \"siddhanto nite parchi na\", \"business shuru korbo kivabe\", \"octopus er koyta hridoy ache\", \"interview te ki bolbo\".\n\nSotti kotha: ami page-er vitore chola rule/intent engine — live API nai, boro trained model-o na. Ja jani bolbo, ja jani na baniye bolbo na.",
-    "I am Lion — Professional Core v19, all upgrade + learning শেষ ✓\n\n• 130 নতুন Q&A শিখলাম: বিজ্ঞান, ইতিহাস, ভূগোল, বাংলাদেশ, স্বাস্থ্য, tech/coding, business/টাকা, professional জীবন, wisdom/সিদ্ধান্ত, ভাষা, entertainment, safety\n• 60 নতুন word (try করো: \"siddhanto mane ki\")\n• অনেক ভাষায় আরও phrase\n• 6 নতুন entertainment item — library-তে এখন " + ent + "টা item\n• Clean chat — লম্বা welcome লেখা delete\n• মোট training এখন: " + TRAIN_DATASET.length + " Q&A + " + TRAIN_VOCAB.length + " word mapping\n\nসত্যি কথা: আমি page-এর ভিতরে চলা rule/intent engine — live API নেই, বড় trained model-ও না।");
-  return trainResult(text, "v19-learning", 97,
-    "v19 learning pack summary: " + TRAIN_DATASET.length + " Q&A, " + TRAIN_VOCAB.length + " vocabulary, " + ent + " entertainment items.", raw);
+    "I am Lion — Professional Core v24, all upgrade + learning done ✓\n\n• 130 new Q&A learned: science, history, geography, Bangladesh, health, tech/coding, business/money, professional life, wisdom/decisions, languages, entertainment, safety\n• 60 new vocabulary words (try: \"siddhanto mane ki\", \"sanchoy er english ki\")\n• More phrases in many languages (try: \"sob bhashay please kivabe bole\")\n• 6 new entertainment items — library now has " + ent + " items (\"novel dao\", \"comedy dao\")\n• Clean chat opening — the long welcome text is deleted\n• Total training now: " + TRAIN_DATASET.length + " Q&A + " + TRAIN_VOCAB.length + " vocabulary mappings\n\nTry: \"siddhanto nite parchi na\", \"business shuru korbo kivabe\", \"octopus er koyta hridoy ache\", \"interview te ki bolbo\".\n\nHonestly: I am an in-page rule/intent engine — no live API, not a big trained model. What I know, I answer; what I do not, I will not invent.",
+    "I am Lion — Professional Core v24, all upgrade + learning sesh ✓\n\n• 130 notun Q&A shikhlam: biggan, itihas, bhugol, Bangladesh, sastho, tech/coding, business/taka, professional jibon, wisdom/siddhanto, bhasha, entertainment, safety\n• 60 notun word (try koro: \"siddhanto mane ki\", \"sanchoy er english ki\")\n• Onek bhashay aro phrase (try koro: \"sob bhashay please kivabe bole\")\n• 6 notun entertainment item — library-te ekhon " + ent + "ta item (\"novel dao\", \"comedy dao\")\n• Clean chat — lomba welcome lekha delete kore diyechi\n• Mot training ekhon: " + TRAIN_DATASET.length + " Q&A + " + TRAIN_VOCAB.length + " word mapping\n\nTry koro: \"siddhanto nite parchi na\", \"business shuru korbo kivabe\", \"octopus er koyta hridoy ache\", \"interview te ki bolbo\".\n\nSotti kotha: ami page-er vitore chola rule/intent engine — live API nai, boro trained model-o na. Ja jani bolbo, ja jani na baniye bolbo na.",
+    "I am Lion — Professional Core v24, all upgrade + learning শেষ ✓\n\n• 130 নতুন Q&A শিখলাম: বিজ্ঞান, ইতিহাস, ভূগোল, বাংলাদেশ, স্বাস্থ্য, tech/coding, business/টাকা, professional জীবন, wisdom/সিদ্ধান্ত, ভাষা, entertainment, safety\n• 60 নতুন word (try করো: \"siddhanto mane ki\")\n• অনেক ভাষায় আরও phrase\n• 6 নতুন entertainment item — library-তে এখন " + ent + "টা item\n• Clean chat — লম্বা welcome লেখা delete\n• মোট training এখন: " + TRAIN_DATASET.length + " Q&A + " + TRAIN_VOCAB.length + " word mapping\n\nসত্যি কথা: আমি page-এর ভিতরে চলা rule/intent engine — live API নেই, বড় trained model-ও না।");
+  return trainResult(text, "v24-learning", 97,
+    "v24 learning pack summary: " + TRAIN_DATASET.length + " Q&A, " + TRAIN_VOCAB.length + " vocabulary, " + ent + " entertainment items.", raw);
 }
 function lionV19LangPhrase(raw){
   var n = norm(raw);
@@ -10306,13 +10281,13 @@ function lionV19LangPhrase(raw){
   if (!label) return null;
   for (var i = 0; i < TRAIN_LANG_PHRASES.length; i++)
     if (TRAIN_LANG_PHRASES[i][0] === label)
-      return trainResult(TRAIN_LANG_PHRASES[i][1], "languages-many-v19", 94,
-        "v19 many-languages phrase: " + label + ".", raw);
+      return trainResult(TRAIN_LANG_PHRASES[i][1], "languages-many-v24", 94,
+        "v24 many-languages phrase: " + label + ".", raw);
   return null;
 }
 function lionV19Test(raw){
   var n = norm(raw);
-  if (!/(v19 test|upgrade test|learning test koro)/.test(n)) return null;
+  if (!/(v2[04] test|v19 test|upgrade test|learning test koro)/.test(n)) return null;
   var checks = [
     ["octopus er koyta hridoy ache", "3-ta"],
     ["bangladesh er bijoy dibosh kobe", "16 December"],
@@ -10329,9 +10304,9 @@ function lionV19Test(raw){
     if (ok) pass++;
     lines.push((ok ? "✓ " : "✗ ") + c[0]);
   });
-  var text = "v19 learning test: " + pass + "/" + checks.length + " pass\n\n" + lines.join("\n") +
+  var text = "v24 learning test: " + pass + "/" + checks.length + " pass\n\n" + lines.join("\n") +
     "\n\nMot: " + TRAIN_DATASET.length + " Q&A, " + TRAIN_VOCAB.length + " word mapping.";
-  return trainResult(text, "v19-test", 96, "v19 self-test " + pass + "/" + checks.length + " pass.", raw);
+  return trainResult(text, "v24-test", 96, "v24 self-test " + pass + "/" + checks.length + " pass.", raw);
 }
 var _v19PrevRunEngine = runEngine;
 runEngine = function(raw){
@@ -10348,14 +10323,14 @@ runEngine = function(raw){
       var extra = trainDatasetAnswer(raw, ["general_knowledge","wisdom_reasoning","business","professional","coding","languages","entertainment","safety","fun_learning","vocabulary","greeting","stories"]);
       if (extra) return extra;
     }
-    if (result && result.intent === "help" && result.text && result.text.indexOf("v20") === -1)
-      result.text += "\n• Professional Core v20 — \"notun ki shikhle\" bolle speed + professional + learning summary, \"v20 test koro\" bolle self-test";
+    if (result && result.intent === "help" && result.text && result.text.indexOf("v24") === -1)
+      result.text += "\n• Professional Core v24 — \"notun ki shikhle\" bolle speed + professional + learning summary, \"v24 test koro\" bolle self-test";
   } catch (e) {}
   return result;
 };
 
 
-/* ===== Lion Professional Core v20: Speed + 10x Professional + All-Learning =====
+/* ===== Lion Professional Core v24: Speed + 10x Professional + All-Learning =====
    Shohag-er order: running speed, important update, 10x professional,
    sob kisu learning. Honest scope: in-page rule/intent engine — no live
    API, no trained weights, no external storage. Speed = kom artificial
@@ -10488,7 +10463,7 @@ var LION_V20_QA = [
 ["solar panel kivabe kaj kore","Solar panel surjer alo-ke bijli-te bodle dey. Chhade lagale din-e bijli pawa jay, battery-te jomiye rateo chalano jay.","general_knowledge","banglish"],
 ["what is gravity","Gravity is the force that pulls objects toward the Earth — that is why a thrown ball falls back down.","general_knowledge","english"],
 ["what is photosynthesis","Photosynthesis is how plants make food from sunlight, water and carbon dioxide, releasing oxygen in the process.","general_knowledge","english"],
-["speed barano hoyeche ki","Ha — Professional Core v20-te running speed barano hoyeche: uttor-er opekkha kom, lekha druto ashe, ar matching cache + fast index diye hoy. Bolo 'speed test koro' — nijei mepe dekhiye dibo.","model","banglish"],
+["speed barano hoyeche ki","Ha — Professional Core v24-te running speed barano hoyeche: uttor-er opekkha kom, lekha druto ashe, ar matching cache + fast index diye hoy. Bolo 'speed test koro' — nijei mepe dekhiye dibo.","model","banglish"],
 ["koto fast tumi","Ami page-er vitorei choli, tai uttor pray sathe sathei ashe. Sothik map dekhte bolo: 'speed test koro'.","model","banglish"],
 ["professional mode ki","Professional mode mane amar uttor aro sajano: age main kotha, tarpor point/step, sheshe poroborti podokkhep. Bolo 'professional kore dao: tomar lekha' — ami sajiye dibo.","model","banglish"],
 ["sob kisu jano ki","Sotti kotha: sob kichu jana amar pokkhe somvob na — ami page-er vitore chola engine, live internet nai. Kintu onek bisoy shikhano ache, ar ja jani na ta baniye bolbo na — shikhiye dile mone rakhbo.","model","banglish"],
@@ -10576,7 +10551,7 @@ try {
     }
     if (TRAIN_DB.vocabulary_stats) TRAIN_DB.vocabulary_stats.mapping_entries = TRAIN_VOCAB.length;
   }
-  if (typeof LION_PRO_CORE !== "undefined") LION_PRO_CORE.version = "v20";
+  if (typeof LION_PRO_CORE !== "undefined") LION_PRO_CORE.version = "v24";
 } catch (e) {}
 
 /* ---- Speed core: cache + inverted token index ---- */
@@ -10670,7 +10645,7 @@ trainFind = function(raw, cats){
   return result ? { item: result.item, score: result.score, conf: result.conf } : null;
 };
 
-/* ---- v20 professional polish: lekha sajano ---- */
+/* ---- v24 professional polish: lekha sajano ---- */
 function lionProfessionalPolish(text){
   var t = String(text || "").trim();
   var swaps = [
@@ -10705,10 +10680,10 @@ function lionV20Professional(raw){
     "Professional version:\n\n" + polished + "\n\nChaile aro formal ba choto kore dite pari — bolo \"aro formal koro\" ba \"choto koro\".",
     "Professional version:\n\n" + polished + "\n\nচাইলে আরও formal বা ছোট করে দিতে পারি।");
   return trainResult(text, "professional-polish", 96,
-    "Professional Core v20 polish: sommanjonok shobdo, porishkar bakko, thik punctuation.", raw);
+    "Professional Core v24 polish: sommanjonok shobdo, porishkar bakko, thik punctuation.", raw);
 }
 
-/* ---- v20 summary / version / speed test / self test ---- */
+/* ---- v24 summary / version / speed test / self test ---- */
 function lionV20Counts(){
   return { qa: TRAIN_DATASET.length, vocab: TRAIN_VOCAB.length,
            lang: TRAIN_LANG_PHRASES.length,
@@ -10716,15 +10691,15 @@ function lionV20Counts(){
 }
 function lionV20Summary(raw){
   var n = norm(raw);
-  if (!/(notun ki shikhle|ki ki shikhle|ki ki notun shikhle|v20|all learning|sob kisu shikhle|sob shikhle|what did you learn|new learning|learning update)/.test(n)) return null;
+  if (!/(notun ki shikhle|ki ki shikhle|ki ki notun shikhle|v2[04]|v19|all learning|sob kisu shikhle|sob shikhle|what did you learn|new learning|learning update)/.test(n)) return null;
   if (/(likho|write|essay|email|letter)/.test(n)) return null;
   var lang = detectLang(raw), c = lionV20Counts();
   var text = pick(lang,
-    "I am Lion — Professional Core v20: Speed + 10x Professional + All-Learning ✓\n\n• Running speed: shorter wait, faster streaming answers, cached matching and a fast token index\n• 10x professional: structured answers (main point → steps → next step), professional polish command, honest fallback\n• All-learning: " + LION_V20_ADDED.qa + " new Q&A (science, history, geography, Bangladesh, health, tech/coding, business/money, professional life, wisdom, languages, entertainment, safety, fun), " + LION_V20_ADDED.vocab + " new words, more language phrases, new stories\n• Total now: " + c.qa + " Q&A + " + c.vocab + " word mappings + " + c.lang + " many-language phrase sets + " + c.ent + " entertainment items\n\nTry: \"speed test koro\", \"professional kore dao: sir pls kalke chuti dao\", \"akash nil keno\", \"v20 test koro\".\n\nHonestly: I run inside this page — no live API, not a big trained model. What I don't know, I won't invent.",
-    "I am Lion — Professional Core v20: Speed + 10x Professional + All-Learning sesh ✓\n\n• Running speed: opekkha kom, uttor druto ashe, matching cache + fast token index diye hoy\n• 10x professional: sajano uttor (main kotha → step → poroborti podokkhep), professional polish command, na janle sotti kore bola\n• All-learning: " + LION_V20_ADDED.qa + " notun Q&A (biggan, itihas, bhugol, Bangladesh, sastho, tech/coding, business/taka, professional jibon, wisdom, bhasha, entertainment, safety, fun), " + LION_V20_ADDED.vocab + " notun word, aro bhashar phrase, notun golpo\n• Mot ekhon: " + c.qa + " Q&A + " + c.vocab + " word mapping + " + c.lang + " many-language phrase set + " + c.ent + " entertainment item\n\nTry koro: \"speed test koro\", \"professional kore dao: sir pls kalke chuti dao\", \"akash nil keno\", \"v20 test koro\".\n\nSotti kotha: ami page-er vitore choli — live API nai, boro trained model-o na. Ja jani na, baniye bolbo na.",
-    "I am Lion — Professional Core v20: Speed + 10x Professional + All-Learning শেষ ✓\n\n• Running speed: অপেক্ষা কম, উত্তর দ্রুত আসে, matching cache + fast token index দিয়ে হয়\n• 10x professional: সাজানো উত্তর (main কথা → step → পরবর্তী পদক্ষেপ), professional polish command, না জানলে সত্যি করে বলা\n• All-learning: " + LION_V20_ADDED.qa + " নতুন Q&A, " + LION_V20_ADDED.vocab + " নতুন word, আরও ভাষার phrase, নতুন গল্প\n• মোট এখন: " + c.qa + " Q&A + " + c.vocab + " word mapping + " + c.lang + " many-language phrase set + " + c.ent + " entertainment item\n\nTry করো: \"speed test koro\", \"akash nil keno\", \"v20 test koro\"।\n\nসত্যি কথা: আমি page-এর ভিতরে চলি — live API নাই, বড় trained model-ও না। যা জানি না, বানিয়ে বলব না।");
-  return trainResult(text, "v20-learning", 97,
-    "v20 summary: " + c.qa + " Q&A, " + c.vocab + " vocabulary, " + c.ent + " entertainment items.", raw);
+    "I am Lion — Professional Core v24: Speed + 10x Professional + All-Learning ✓\n\n• Running speed: shorter wait, faster streaming answers, cached matching and a fast token index\n• 10x professional: structured answers (main point → steps → next step), professional polish command, honest fallback\n• All-learning: " + LION_V20_ADDED.qa + " new Q&A (science, history, geography, Bangladesh, health, tech/coding, business/money, professional life, wisdom, languages, entertainment, safety, fun), " + LION_V20_ADDED.vocab + " new words, more language phrases, new stories\n• Total now: " + c.qa + " Q&A + " + c.vocab + " word mappings + " + c.lang + " many-language phrase sets + " + c.ent + " entertainment items\n\nTry: \"speed test koro\", \"professional kore dao: sir pls kalke chuti dao\", \"akash nil keno\", \"v24 test koro\".\n\nHonestly: I run inside this page — no live API, not a big trained model. What I don't know, I won't invent.",
+    "I am Lion — Professional Core v24: Speed + 10x Professional + All-Learning sesh ✓\n\n• Running speed: opekkha kom, uttor druto ashe, matching cache + fast token index diye hoy\n• 10x professional: sajano uttor (main kotha → step → poroborti podokkhep), professional polish command, na janle sotti kore bola\n• All-learning: " + LION_V20_ADDED.qa + " notun Q&A (biggan, itihas, bhugol, Bangladesh, sastho, tech/coding, business/taka, professional jibon, wisdom, bhasha, entertainment, safety, fun), " + LION_V20_ADDED.vocab + " notun word, aro bhashar phrase, notun golpo\n• Mot ekhon: " + c.qa + " Q&A + " + c.vocab + " word mapping + " + c.lang + " many-language phrase set + " + c.ent + " entertainment item\n\nTry koro: \"speed test koro\", \"professional kore dao: sir pls kalke chuti dao\", \"akash nil keno\", \"v24 test koro\".\n\nSotti kotha: ami page-er vitore choli — live API nai, boro trained model-o na. Ja jani na, baniye bolbo na.",
+    "I am Lion — Professional Core v24: Speed + 10x Professional + All-Learning শেষ ✓\n\n• Running speed: অপেক্ষা কম, উত্তর দ্রুত আসে, matching cache + fast token index দিয়ে হয়\n• 10x professional: সাজানো উত্তর (main কথা → step → পরবর্তী পদক্ষেপ), professional polish command, না জানলে সত্যি করে বলা\n• All-learning: " + LION_V20_ADDED.qa + " নতুন Q&A, " + LION_V20_ADDED.vocab + " নতুন word, আরও ভাষার phrase, নতুন গল্প\n• মোট এখন: " + c.qa + " Q&A + " + c.vocab + " word mapping + " + c.lang + " many-language phrase set + " + c.ent + " entertainment item\n\nTry করো: \"speed test koro\", \"akash nil keno\", \"v24 test koro\"।\n\nসত্যি কথা: আমি page-এর ভিতরে চলি — live API নাই, বড় trained model-ও না। যা জানি না, বানিয়ে বলব না।");
+  return trainResult(text, "v24-learning", 97,
+    "v24 summary: " + c.qa + " Q&A, " + c.vocab + " vocabulary, " + c.ent + " entertainment items.", raw);
 }
 function lionV20Version(raw){
   var n = norm(raw);
@@ -10732,11 +10707,11 @@ function lionV20Version(raw){
   if (/(speed test|koto fast)/.test(n)) return null;
   var lang = detectLang(raw), c = lionV20Counts();
   var text = pick(lang,
-    "Lion Professional Core v20 is running — Speed + 10x Professional + All-Learning.\n\n• Speed: shorter wait before answers, faster streaming, cached + indexed matching, duplicate training removed\n• Professional: structured answers, \"professional kore dao: ...\" polish, meeting/report/proposal/CV guidance\n• Learning: " + c.qa + " Q&A, " + c.vocab + " word mappings, " + c.lang + " many-language phrase sets, " + c.ent + " entertainment items\n\nI am Lion — Shohag's personal AI. I run inside this page: no live API, not a big trained model.",
-    "Lion Professional Core v20 cholche — Speed + 10x Professional + All-Learning.\n\n• Speed: uttor-er opekkha kom, lekha druto ashe, cached + indexed matching, duplicate training bad\n• Professional: sajano uttor, \"professional kore dao: ...\" polish, meeting/report/proposal/CV guide\n• Learning: " + c.qa + " Q&A, " + c.vocab + " word mapping, " + c.lang + " many-language phrase set, " + c.ent + " entertainment item\n\nI am Lion — Shohag-er personal AI. Ami page-er vitore choli: live API nai, boro trained model-o na.",
-    "Lion Professional Core v20 চলছে — Speed + 10x Professional + All-Learning।\n\n• Speed: উত্তরের অপেক্ষা কম, লেখা দ্রুত আসে, cached + indexed matching\n• Professional: সাজানো উত্তর, \"professional kore dao: ...\" polish\n• Learning: " + c.qa + " Q&A, " + c.vocab + " word mapping, " + c.ent + " entertainment item\n\nI am Lion — Shohag-এর personal AI। আমি page-এর ভিতরে চলি: live API নাই, বড় trained model-ও না।");
-  return trainResult(text, "professional-core-v20", 97,
-    "Professional Core v20 status: " + c.qa + " Q&A, " + c.vocab + " vocabulary mapping.", raw);
+    "Lion Professional Core v24 is running — Speed + 10x Professional + All-Learning.\n\n• Speed: shorter wait before answers, faster streaming, cached + indexed matching, duplicate training removed\n• Professional: structured answers, \"professional kore dao: ...\" polish, meeting/report/proposal/CV guidance\n• Learning: " + c.qa + " Q&A, " + c.vocab + " word mappings, " + c.lang + " many-language phrase sets, " + c.ent + " entertainment items\n\nI am Lion — Shohag's personal AI. I run inside this page: no live API, not a big trained model.",
+    "Lion Professional Core v24 cholche — Speed + 10x Professional + All-Learning.\n\n• Speed: uttor-er opekkha kom, lekha druto ashe, cached + indexed matching, duplicate training bad\n• Professional: sajano uttor, \"professional kore dao: ...\" polish, meeting/report/proposal/CV guide\n• Learning: " + c.qa + " Q&A, " + c.vocab + " word mapping, " + c.lang + " many-language phrase set, " + c.ent + " entertainment item\n\nI am Lion — Shohag-er personal AI. Ami page-er vitore choli: live API nai, boro trained model-o na.",
+    "Lion Professional Core v24 চলছে — Speed + 10x Professional + All-Learning।\n\n• Speed: উত্তরের অপেক্ষা কম, লেখা দ্রুত আসে, cached + indexed matching\n• Professional: সাজানো উত্তর, \"professional kore dao: ...\" polish\n• Learning: " + c.qa + " Q&A, " + c.vocab + " word mapping, " + c.ent + " entertainment item\n\nI am Lion — Shohag-এর personal AI। আমি page-এর ভিতরে চলি: live API নাই, বড় trained model-ও না।");
+  return trainResult(text, "professional-core-v24", 97,
+    "Professional Core v24 status: " + c.qa + " Q&A, " + c.vocab + " vocabulary mapping.", raw);
 }
 function lionV20SpeedTest(raw){
   var n = norm(raw);
@@ -10753,15 +10728,15 @@ function lionV20SpeedTest(raw){
   var total = Math.max(t1 - t0, 0.01), per = total / (rounds * queries.length);
   var lang = detectLang(raw), c = lionV20Counts();
   var text = pick(lang,
-    "Speed test done ✓\n\n• " + (rounds * queries.length) + " matching checks in " + total.toFixed(1) + " ms\n• Average: " + per.toFixed(3) + " ms per question (cached + indexed matching over " + c.qa + " Q&A)\n• Answer wait and streaming are also faster in v20\n\nNote: this measures in-page matching on your device — your phone/browser speed matters too.",
-    "Speed test sesh ✓\n\n• " + (rounds * queries.length) + " matching check matro " + total.toFixed(1) + " ms-e\n• Gode: proti proshne " + per.toFixed(3) + " ms (cached + indexed matching, " + c.qa + " Q&A-r upor)\n• Uttor-er opekkha ar lekha asha-o v20-te druto\n\nNote: eta tomar device-e page-er vitore matching-er map — phone/browser-er speed-o matter kore.",
+    "Speed test done ✓\n\n• " + (rounds * queries.length) + " matching checks in " + total.toFixed(1) + " ms\n• Average: " + per.toFixed(3) + " ms per question (cached + indexed matching over " + c.qa + " Q&A)\n• Answer wait and streaming are also faster in v24\n\nNote: this measures in-page matching on your device — your phone/browser speed matters too.",
+    "Speed test sesh ✓\n\n• " + (rounds * queries.length) + " matching check matro " + total.toFixed(1) + " ms-e\n• Gode: proti proshne " + per.toFixed(3) + " ms (cached + indexed matching, " + c.qa + " Q&A-r upor)\n• Uttor-er opekkha ar lekha asha-o v24-te druto\n\nNote: eta tomar device-e page-er vitore matching-er map — phone/browser-er speed-o matter kore.",
     "Speed test শেষ ✓\n\n• " + (rounds * queries.length) + " matching check মাত্র " + total.toFixed(1) + " ms-এ\n• গড়ে: প্রতি প্রশ্নে " + per.toFixed(3) + " ms (" + c.qa + " Q&A-র উপর cached + indexed matching)\n\nNote: এটা তোমার device-এ page-এর ভিতরে matching-এর মাপ।");
-  return trainResult(text, "v20-speed-test", 97,
+  return trainResult(text, "v24-speed-test", 97,
     "Speed test: " + (rounds * queries.length) + " checks, " + total.toFixed(1) + " ms total.", raw);
 }
 function lionV20Test(raw){
   var n = norm(raw);
-  if (!/(v20 test|professional test|all test koro|speed professional test)/.test(n)) return null;
+  if (!/(v2[04] test|v19 test|professional test|all test koro|speed professional test)/.test(n)) return null;
   var checks = [
     ["akash nil keno", "Rayleigh"],
     ["cv kivabe banabo", "CV"],
@@ -10784,10 +10759,10 @@ function lionV20Test(raw){
   if (polishOk) pass++;
   lines.push((polishOk ? "✓ " : "✗ ") + "professional polish");
   var total = checks.length + 1, c = lionV20Counts();
-  var text = "v20 Speed + Professional + All-Learning test: " + pass + "/" + total + " pass\n\n" +
+  var text = "v24 Speed + Professional + All-Learning test: " + pass + "/" + total + " pass\n\n" +
     lines.join("\n") + "\n\nMot: " + c.qa + " Q&A, " + c.vocab + " word mapping, " +
     c.lang + " phrase set, " + c.ent + " entertainment item.\nSpeed mapte bolo: \"speed test koro\".";
-  return trainResult(text, "v20-test", 97, "v20 self-test " + pass + "/" + total + " pass.", raw);
+  return trainResult(text, "v24-test", 97, "v24 self-test " + pass + "/" + total + " pass.", raw);
 }
 function lionV20LangPhrase(raw){
   var n = norm(raw);
@@ -10800,8 +10775,8 @@ function lionV20LangPhrase(raw){
   if (!label) return null;
   for (var i = 0; i < TRAIN_LANG_PHRASES.length; i++)
     if (TRAIN_LANG_PHRASES[i][0] === label)
-      return trainResult(TRAIN_LANG_PHRASES[i][1], "languages-many-v20", 94,
-        "v20 many-languages phrase: " + label + ".", raw);
+      return trainResult(TRAIN_LANG_PHRASES[i][1], "languages-many-v24", 94,
+        "v24 many-languages phrase: " + label + ".", raw);
   return null;
 }
 var _v20PrevRunEngine = runEngine;
@@ -10831,8 +10806,8 @@ runEngine = function(raw){
       result.conf = 40;
       if (result.steps) result.steps.push(["Professional fallback", "Na jana bisoy-e banano uttor na diye, ki ki pari ta sajiye bola holo."]);
     }
-    if (result && result.intent === "help" && result.text && result.text.indexOf("v20") === -1)
-      result.text += "\n• Professional Core v20 — \"speed test koro\", \"professional kore dao: ...\", \"notun ki shikhle\", \"v20 test koro\"";
+    if (result && result.intent === "help" && result.text && result.text.indexOf("v24") === -1)
+      result.text += "\n• Professional Core v24 — \"speed test koro\", \"professional kore dao: ...\", \"notun ki shikhle\", \"v24 test koro\"";
   } catch (e) {}
   return result;
 };
@@ -10867,7 +10842,7 @@ try {
   TRAIN_INDEX.forEach(function(it){
     it.tokens.forEach(function(t){ TRAIN_DF[t] = (TRAIN_DF[t] || 0) + 1; });
   });
-  /* v20 speed index-o notun dataset diye abar banano, nahole notun Q&A khuje pabe na */
+  /* v24 speed index-o notun dataset diye abar banano, nahole notun Q&A khuje pabe na */
   if (typeof LION_FAST_POSTINGS !== "undefined") {
     LION_FAST_POSTINGS = {}; LION_FAST_EXACT = {}; LION_FAST_EMPTY = [];
     TRAIN_INDEX.forEach(function(it, idx){
@@ -10918,6 +10893,924 @@ runEngine = function(raw){
   }
   return _bhashaPrevRunEngine(raw);
 };
+
+/* ============================================================
+   Spoken-language learning (kotha bola vasha shikha) — internal
+   only, no display list, no Copy button. Everyday speaking:
+   phrase, kivabe bolte hoy, kokhon use korte hoy.
+   Listen-and-learn: "Shikho: phrase mane meaning" bolle
+   in-session mone rakhe, pore seta diye uttor dey.
+   ============================================================ */
+var LION_SPOKEN_QA = [
+  { key: "spanish-dhonnobad",
+    test: /(spanish|espanol|español)/,
+    need: /(dhonnobad|thanks|thank|gracias|kivabe bole|kivabe bolbo|ki bole|mane ki)/,
+    q: "Spanish-e dhonnobad kivabe bole",
+    a: "Spanish-e dhonnobad holo: \"Gracias\" (gra-si-as).\n• Casual / bondhu-bhandob: \"¡Gracias!\" — karo chhoto help pele bolo.\n• Formal / beshi somman: \"Muchas gracias\" (mu-chas gra-si-as) — boro help ba oporichito karo jonno.\n• Keu dhonnobad dile uttor: \"De nada\" (de na-da) — mane \"welcome / kichu na\".\nKokhon bolbe: dokan, restaurant, rasta jigges kore help pele — hashi mukhe \"¡Gracias!\" bollei hobe." },
+  { key: "ami-bhalo-achi",
+    test: /(ami bhalo achi|ami valo achi|i am fine|ami bhalo|ami valo)/,
+    need: /(english|kivabe bolbo|kivabe bole|ki bolbo|bolbo|bole)/,
+    q: "ami bhalo achi English-e kivabe bolbo",
+    a: "\"Ami bhalo achi\" English-e:\n• \"I am fine.\" — sadharon, sob jaigai chole.\n• \"I'm doing well.\" — ektu formal / professional.\n• \"I'm good, thanks.\" — casual, bondhuder sathe.\nKokhon bolbe: keu \"How are you?\" jigges korle uttor dao — \"I'm good, thanks. How about you?\" bolle kotha egiye jabe." },
+  { key: "dam-komano",
+    test: /(dam kom|dam komate|price kom|kom dam|bargain|dor dam|daam kom)/,
+    need: /(kivabe|bolbo|bole|dokane|dokan|english|ki bolbo)/,
+    q: "dokane dam komate kivabe bolbo",
+    a: "Dokane dam komate chaile bhodro bhabe bolo:\n• \"Can you lower the price a little?\" — ektu dam komano jabe?\n• \"Is this the best price?\" — etai ki shesh dam?\n• Banglish-e: \"Ektu kom hobe?\" / \"Bhai, ektu kom rakhen.\"\nKokhon bolbe: dam beshi mone hole hashi mukhe, somman diye bolo. Jor kore na — \"please\" bolle dokandar raji howar chance bare." },
+  { key: "sahajjo-chawa",
+    test: /(sahajjo|sahajjyo|help chaite|help chai|sahajjo chaite)/,
+    need: /(kivabe|bolbo|bole|kauke|english|ki bolbo)/,
+    q: "kauke sahajjo chaite kivabe bolbo",
+    a: "Kauke sahajjo chaite hole bolo:\n• \"Can you help me, please?\" — apni ki amake ektu sahajjo korte parben?\n• \"Excuse me, I need some help.\" — maf korben, amar ektu sahajjo lagbe.\n• Banglish-e: \"Bhai/Apa, ektu sahajjo korben?\"\nKokhon bolbe: rasta, dokan, office — age \"Excuse me\" bole monojog nao, tarpor ki lagbe chhoto kore bolo. Sheshe \"Thank you\" bolte bhulo na." },
+  { key: "biday",
+    test: /(biday|goodbye|bidaay|al biday)/,
+    need: /(kivabe|bolbo|bole|english|ki bolbo)/,
+    q: "biday kivabe bolbo English-e",
+    a: "Biday English-e:\n• \"Goodbye.\" — formal, onek din dekha hobe na emon hole.\n• \"See you later.\" — casual, abar dekha hobe bujhale.\n• \"Take care.\" — jotno nio; bondhu/poribar-ke biday deoar somoy.\nKokhon konta: office ba oporichito karo sathe \"Goodbye\", bondhuder sathe \"See you later\", priyo manush-ke \"Take care, see you soon.\"" },
+  { key: "porichoy",
+    test: /(porichoy|introduce|introduction|notun karo sathe|notun manush)/,
+    need: /(kivabe|bolbo|bole|hobo|english|ki bolbo|korbo)/,
+    q: "notun karo sathe porichoy kivabe hobo",
+    a: "Notun karo sathe porichoy hote bolo:\n• \"Hi, I'm Shohag. What's your name?\" — Hi, ami Shohag. Tomar naam ki?\n• \"Pleased to meet you.\" — tomar sathe porichito hoye bhalo laglo.\n• Formal hole: \"Hello, my name is Shohag. Nice to meet you.\"\nKokhon bolbe: prothom dekha hole hashi mukhe naam bolo, tar naam jigges koro, sheshe \"Pleased to meet you\" bolo — porichoy shundor hobe." }
+];
+function spokenResult(text, intent, detail, raw){
+  var lang = detectLang(raw);
+  return { text: text, intent: intent, conf: 97, layer: "understand", tool: false,
+    steps: [["Input bujhlam", "\"" + raw.trim() + "\" — language: " + (LANG_NAMES[lang] || lang)],
+            ["Kotha bola shikha", detail],
+            ["Uttor banano holo", "Phrase, kivabe bolte hoy ar kokhon use korte hoy — short speaking lesson sajano holo."]] };
+}
+function spokenMatch(n){
+  for (var i = 0; i < LION_SPOKEN_QA.length; i++){
+    var item = LION_SPOKEN_QA[i];
+    if (item.test.test(n) && item.need.test(n)) return item;
+  }
+  return null;
+}
+var _spokenPrevRunEngine = runEngine;
+runEngine = function(raw){
+  var text = String(raw || "");
+  var n = norm(text);
+  /* self-test: kotha bola test koro */
+  if (/(kotha bola test|spoken test|speaking test|kotha bolar test)/.test(n)){
+    var lines = [], pass = 0;
+    LION_SPOKEN_QA.forEach(function(item){
+      var m = spokenMatch(norm(item.q));
+      var ok = !!(m && m.key === item.key && item.a.length > 40);
+      if (ok) pass++;
+      lines.push((ok ? "✓ " : "✗ ") + item.q);
+    });
+    return spokenResult("Kotha bola test: " + pass + "/" + LION_SPOKEN_QA.length + " pass\n\n" + lines.join("\n") +
+      "\n\nProttekta jigges korlei short speaking lesson pabe — phrase, kivabe bolte hoy, kokhon use korte hoy.",
+      "spoken-test", "Spoken-language self-test: " + pass + "/" + LION_SPOKEN_QA.length + " pass.", text);
+  }
+  /* listen-and-learn: "Shikho: phrase mane meaning" */
+  var mane = text.match(/(?:shikho|shikhe nao|learn|mone rakho)\s*[:\-]?\s*(.+?)\s+(?:mane|means)\s+(.+)/i);
+  if (mane && mane[1].trim().length > 1 && mane[2].trim().length > 1){
+    var q = norm(mane[1]), a = mane[2].trim();
+    var existing = state.learned.filter(function(f){ return f.q === q; })[0];
+    if (existing) existing.a = a; else state.learned.push({ q: q, a: a });
+    renderMemory();
+    return spokenResult("Shikhe nilam ✓ \"" + mane[1].trim() + "\" mane " + a +
+      " — pore jigges korle etai bolbo. Aro phrase shikhate chaile bolo: \"Shikho: phrase mane meaning\".",
+      "spoken-teach", "Listen-and-learn: phrase mone rakha holo. Total learned: " + state.learned.length, text);
+  }
+  /* the 6 spoken-language lessons */
+  var hit = spokenMatch(n);
+  if (hit) return spokenResult(hit.a, "spoken-" + hit.key,
+    "Spoken-language lesson match: \"" + hit.q + "\".", text);
+  var result = _spokenPrevRunEngine(raw);
+  /* teaching mode: generic "kivabe bolbo" jeta onno jaigai match pay ni */
+  if (result && (result.intent === "unknown" || result.conf <= 40) &&
+      /(kivabe bolbo|kivabe bole|english-e kivabe|english e kivabe|eta english|how do i say|how to say|kotha bola shikhao|english-e kotha bola|speaking shikhao|bolte shikhao)/.test(n)){
+    return spokenResult("Kotha bola shikhi cholo — short lesson:\n" +
+      "• Prothome phrase-ta bolo, tarpor mane-ta bujho, sheshe kokhon use korbe seta mone rakho.\n" +
+      "• Jemon: \"Can you help me, please?\" — sahajjo chaite; \"See you later\" — biday dite; \"Pleased to meet you\" — porichoy hote.\n" +
+      "• Tumi kon situation-e bolte chao bolo — dokan, porichoy, sahajjo, biday, dhonnobad — ami sei phrase shikhiye dibo.\n" +
+      "• Nijer phrase shikhate chaile bolo: \"Shikho: phrase mane meaning\" — mone rekhe pore uttor dibo.",
+      "spoken-teaching", "Teaching mode: generic speaking lesson, karon specific match pai ni.", text);
+  }
+  return result;
+};
+
+/* ============================================================
+   Safety + Login: personal-data guard, PIN lock + profile,
+   Gmail/Google options (local, session-only)
+   - Password / OTP / card / token / Gmail / phone kokhono
+     save, repeat ba share hobe na; secret ele mask + warning.
+   - PIN sudhu session memory-te (hash), file/export/page-e na.
+   - Google sign-in = local profile label only; server-e
+     verify hoy na. Google password kokhono chaowa hoy na.
+   - Kono browser storage / network call nai.
+   ============================================================ */
+state.account = {
+  profiles: [{ id: "owner", name: "Shohag", gmail: "", provider: "owner", pinHash: "", pinSalt: "" }],
+  activeId: "owner",
+  seq: 0
+};
+var _loginMode = "signin"; /* signin | locked | signedout */
+var _pendingProfileId = null;
+var _pinAttempts = 0;
+var _pinLockedUntil = 0;
+
+function activeProfile(){
+  var list = state.account.profiles;
+  for (var i = 0; i < list.length; i++)
+    if (list[i].id === state.account.activeId) return list[i];
+  return list[0];
+}
+function profileById(id){
+  var list = state.account.profiles;
+  for (var i = 0; i < list.length; i++)
+    if (list[i].id === id) return list[i];
+  return null;
+}
+function maskGmail(gmail){
+  var g = String(gmail || "").trim();
+  var at = g.indexOf("@");
+  if (at < 1) return "";
+  return g.charAt(0) + "•••" + g.slice(at);
+}
+function profileMetaText(p){
+  var kind = p.provider === "google" ? "Google profile" :
+             p.provider === "owner" ? "Owner profile" : "Local profile";
+  var parts = [kind];
+  if (p.gmail) parts.push("Gmail: " + maskGmail(p.gmail));
+  parts.push(p.pinHash ? "PIN lock on" : "PIN lock off");
+  if (p.id === state.account.activeId && _loginMode === "signin") parts.push("Active");
+  return parts.join(" · ");
+}
+function hashPin(pin, salt){
+  var h = 2166136261, s = "lion-engine-pin::" + salt + "::" + pin;
+  for (var round = 0; round < 128; round++)
+    for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i) + round; h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36);
+}
+function setProfilePin(p, pin){
+  p.pinSalt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  p.pinHash = hashPin(pin, p.pinSalt);
+}
+function verifyProfilePin(p, pin){
+  return !!(p && p.pinHash && hashPin(String(pin || ""), p.pinSalt) === p.pinHash);
+}
+function validPin(pin){ return /^[0-9]{4,8}$/.test(String(pin || "")); }
+function validGmail(g){ return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(String(g || "").trim()); }
+
+/* ---------- personal-data guard: detect + mask ---------- */
+function luhnOk(digits){
+  var sum = 0, alt = false;
+  for (var i = digits.length - 1; i >= 0; i--){
+    var d = digits.charCodeAt(i) - 48;
+    if (d < 0 || d > 9) return false;
+    if (alt){ d = d * 2; if (d > 9) d -= 9; }
+    sum += d; alt = !alt;
+  }
+  return digits.length >= 13 && sum % 10 === 0;
+}
+function maskSecrets(text){
+  var t = String(text == null ? "" : text);
+  /* labeled secrets: password: x / pin = 1234 / otp holo 123456 */
+  t = t.replace(/\b(password|passwd|passward|pwd|pin|otp|verification code|token|api[\s-]?key|secret|card number|account number|bank account)\s*(?:holo|is|:|=|-)\s*([^\s,;]+)/gi,
+    function(m, label){ return label + ": [hidden]"; });
+  t = t.replace(/\b(pin|otp)\s+(?:holo\s+|is\s+)?([0-9]{4,8})\b/gi,
+    function(m, label){ return label + " [hidden]"; });
+  t = t.replace(/\b(otp|verification code)\b[^0-9]{0,12}([0-9]{4,8})\b/gi,
+    function(m, label){ return label + " [hidden]"; });
+  /* token / key formats */
+  t = t.replace(/\bAIza[0-9A-Za-z_-]{10,}\b/g, "[secret hidden]");
+  t = t.replace(/\bsk-[0-9A-Za-z_-]{12,}\b/g, "[secret hidden]");
+  t = t.replace(/\b(?:ghp|gho|ghu|ghs|ghr)_[0-9A-Za-z]{12,}\b/g, "[secret hidden]");
+  t = t.replace(/\bgithub_pat_[0-9A-Za-z_]{12,}\b/g, "[secret hidden]");
+  t = t.replace(/\bxox[baprs]-[0-9A-Za-z-]{8,}\b/g, "[secret hidden]");
+  t = t.replace(/\bAKIA[0-9A-Z]{12,}\b/g, "[secret hidden]");
+  t = t.replace(/\beyJ[0-9A-Za-z_-]{8,}\.[0-9A-Za-z_-]{8,}\.[0-9A-Za-z_-]{4,}\b/g, "[secret hidden]");
+  t = t.replace(/\bBearer\s+[0-9A-Za-z._-]{12,}\b/gi, "Bearer [secret hidden]");
+  /* email / Gmail address */
+  t = t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[Gmail hidden]");
+  /* card / bank number: 13-19 digit, Luhn check */
+  t = t.replace(/\b(?:[0-9][ -]?){12,18}[0-9]\b/g, function(m){
+    var digits = m.replace(/\D/g, "");
+    return (digits.length >= 13 && digits.length <= 19 && luhnOk(digits)) ? "[card hidden]" : m;
+  });
+  /* phone number */
+  t = t.replace(/(?:\+?880|0)1[3-9][0-9]{8}\b/g, "[phone hidden]");
+  t = t.replace(/\+[0-9]{1,3}[ -]?[0-9]{6,14}\b/g, "[phone hidden]");
+  /* home address label */
+  t = t.replace(/\b(amar thikana|my address|home address|thikana|address)\s*(?:holo|is|:|=)\s*([^\n]+)/gi,
+    function(m, label, val){
+      return /\[Gmail hidden\]/.test(val) && val.trim() === "[Gmail hidden]"
+        ? m : label + ": [address hidden]";
+    });
+  return t;
+}
+function secretTypesIn(text){
+  var t = String(text || ""), types = [];
+  if (/\b(password|passwd|passward|pwd)\s*(?:holo|is|:|=|-)\s*\S+/i.test(t)) types.push("password");
+  if (/\b(pin|otp|verification code)\b[^0-9]{0,14}[0-9]{4,8}\b/i.test(t) ||
+      /\b(pin|otp)\s*(?:holo|is|:|=|-)\s*\S+/i.test(t)) types.push("PIN/OTP");
+  if (/\bAIza[0-9A-Za-z_-]{10,}\b|\bsk-[0-9A-Za-z_-]{12,}\b|\b(?:ghp|gho|github_pat)_[0-9A-Za-z_]{12,}\b|\bxox[baprs]-|\bAKIA[0-9A-Z]{12,}\b|\beyJ[0-9A-Za-z_-]{8,}\./.test(t) ||
+      /\b(token|api[\s-]?key|secret)\s*(?:holo|is|:|=|-)\s*\S+/i.test(t)) types.push("token/API key");
+  var cardM = t.match(/\b(?:[0-9][ -]?){12,18}[0-9]\b/g) || [];
+  for (var i = 0; i < cardM.length; i++){
+    var d = cardM[i].replace(/\D/g, "");
+    if (d.length >= 13 && d.length <= 19 && luhnOk(d)){ types.push("card/bank number"); break; }
+  }
+  if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t)) types.push("Gmail/email address");
+  if (/(?:\+?880|0)1[3-9][0-9]{8}\b/.test(t) || /\+[0-9]{1,3}[ -]?[0-9]{6,14}\b/.test(t)) types.push("phone number");
+  if (/\b(amar thikana|my address|home address|thikana)\s*(?:holo|is|:|=)\s*\S+/i.test(t)) types.push("address");
+  return types;
+}
+function hasSecret(text){
+  return secretTypesIn(text).length > 0 || maskSecrets(text) !== String(text || "");
+}
+function safetyWarningText(raw){
+  var lang = detectLang(raw);
+  var types = secretTypesIn(raw);
+  var what = types.length ? types.join(", ") : "secret";
+  return pick(lang,
+    "Safety warning: that looked like personal data (" + what + "), so I masked it and did not save, repeat or share it.\n\nNever send passwords, OTP codes, card/bank numbers, tokens, Gmail addresses or phone numbers in chat — not to me, not to anyone. If that was a real password or code, change it now from the official app/site, because anything typed in a chat can be seen by others with device access.\n\nYour data stays on your device. Ask me anything else, without the secret part.",
+    "Safety warning: eta personal data mone hoyeche (" + what + ") — tai mask kore dilam, save / repeat / share korini.\n\nPassword, OTP, card/bank number, token, Gmail address ba phone number chat-e kokhono dio na — amakeo na, kaukeo na. Eta jodi asol password/code hoy, official app/site theke ekhoni bodle nao, karon chat-e lekha jinis device hate pele onno keu dekhte pare.\n\nTomar data sudhu tomar device-ei thake. Secret ongsho chara onno proshno koro.",
+    "Safety warning: এটা personal data মনে হয়েছে (" + what + ") — তাই mask করে দিলাম, save / repeat / share করিনি।\n\nPassword, OTP, card/bank number, token, Gmail address বা phone number chat-এ কখনো দিও না — আমাকেও না, কাউকেও না। এটা আসল password/code হলে official app/site থেকে এখনই বদলে নাও।\n\nতোমার data শুধু তোমার device-এই থাকে। Secret অংশ ছাড়া অন্য প্রশ্ন করো।");
+}
+function maskAnswerText(text){
+  return String(text || "").split(/(```[\s\S]*?```)/g).map(function(part, idx){
+    return idx % 2 === 1 ? part : maskSecrets(part);
+  }).join("");
+}
+function sanitizeDeep(value){
+  if (typeof value === "string") return maskSecrets(value);
+  if (Array.isArray(value)) return value.map(sanitizeDeep);
+  if (value && typeof value === "object"){
+    var out = {};
+    Object.keys(value).forEach(function(k){
+      if (k === "pin" || /(password|passwd|secret|token|api[_-]?key|invitehash|pinhash|pinsalt|otp)/i.test(k)) return;
+      out[k] = sanitizeDeep(value[k]);
+    });
+    return out;
+  }
+  return value;
+}
+
+/* ---------- account UI ---------- */
+function buildProfileRows(container, afterChange){
+  container.innerHTML = "";
+  state.account.profiles.forEach(function(p){
+    var row = document.createElement("div");
+    row.className = "profile-row";
+    var av = document.createElement("span");
+    av.className = "avatar-initial";
+    av.textContent = (p.name.trim().charAt(0) || "S").toUpperCase();
+    var grow = document.createElement("span");
+    grow.className = "grow";
+    var nm = document.createElement("b"); nm.textContent = p.name;
+    var meta = document.createElement("span");
+    meta.className = "muted"; meta.textContent = profileMetaText(p);
+    grow.appendChild(nm); grow.appendChild(meta);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    var isActive = p.id === state.account.activeId;
+    if (isActive && _loginMode === "signin"){
+      btn.textContent = "Active ✓"; btn.disabled = true;
+    } else {
+      btn.textContent = _loginMode === "signedout" ? "Sign in" : "Switch / Sign in";
+      btn.className = "primary";
+      btn.addEventListener("click", function(){
+        switchToProfile(p.id);
+        if (afterChange) afterChange();
+      });
+    }
+    row.appendChild(av); row.appendChild(grow); row.appendChild(btn);
+    container.appendChild(row);
+  });
+}
+function renderAccountUI(){
+  var p = activeProfile();
+  var initial = (p.name.trim().charAt(0) || "S").toUpperCase();
+  if ($("accountBtnName")) $("accountBtnName").textContent = p.name;
+  if ($("accountBtnInitial")) $("accountBtnInitial").textContent = initial;
+  if ($("privacyPillText")){
+    $("privacyPillText").textContent =
+      _loginMode === "locked" ? "Locked — PIN lagbe · Private" :
+      p.pinHash ? "Private — PIN lock on · data stays on your device" :
+                  "Private — data stays on your device";
+  }
+  if ($("loginInitial")) $("loginInitial").textContent = initial;
+  if ($("loginProfileName")) $("loginProfileName").textContent = p.name;
+  if ($("loginProfileMeta")) $("loginProfileMeta").textContent = profileMetaText(p);
+  if ($("profileList")) buildProfileRows($("profileList"), null);
+  /* drawer / account sheet name sync */
+  if ($("profileName")) $("profileName").textContent = p.name;
+  if ($("profileInitial")) $("profileInitial").textContent = initial;
+  if ($("accountName")) $("accountName").textContent = p.name;
+  if ($("accountInitial")) $("accountInitial").textContent = initial;
+}
+function showLogin(mode){
+  _loginMode = mode || "signin";
+  var locked = _loginMode === "locked";
+  var signedout = _loginMode === "signedout";
+  document.body.classList.toggle("pin-locked", locked);
+  document.body.classList.toggle("signed-out", signedout);
+  var screen = $("loginScreen");
+  screen.hidden = false;
+  $("loginCloseBtn").hidden = locked || signedout;
+  var pending = _pendingProfileId ? profileById(_pendingProfileId) : null;
+  var needPin = locked || (pending && pending.pinHash);
+  $("pinForm").hidden = !needPin;
+  $("profilePicker").hidden = locked;
+  $("createProfileForm").hidden = locked;
+  $("googlePinWrap").hidden = locked;
+  $("loginTitle").textContent = locked ? "PIN diye unlock koro" :
+    signedout ? "Sign in koro" : "Profile & sign in";
+  $("loginSub").textContent = locked
+    ? "Chat lock kora ache. PIN dilei khulbe. Google/Gmail label PIN-er bodle kaj korbe na."
+    : signedout
+    ? "Profile bachai kore sign in koro, ba notun profile / Google profile banau."
+    : "Profile banau, PIN diye lock koro, ba Google/Gmail label diye sign in koro — sob ei device-ei, ei session-ei.";
+  renderAccountUI();
+  if (needPin){
+    var who = pending && !locked ? pending : activeProfile();
+    $("loginProfileName").textContent = who.name;
+    $("loginProfileMeta").textContent = profileMetaText(who);
+    $("loginInitial").textContent = (who.name.trim().charAt(0) || "S").toUpperCase();
+    setTimeout(function(){ $("pinInput").focus(); }, 60);
+  }
+  screen.scrollIntoView({ block: "start" });
+}
+function hideLogin(){
+  _loginMode = "signin";
+  _pendingProfileId = null;
+  document.body.classList.remove("pin-locked");
+  document.body.classList.remove("signed-out");
+  $("loginScreen").hidden = true;
+  $("pinInput").value = "";
+  $("pinMsg").textContent = "";
+  renderAccountUI();
+}
+function signInProfile(p, welcome){
+  state.account.activeId = p.id;
+  if (!state.personal) state.personal = { name: "", about: "", style: "friend" };
+  state.personal.name = p.name;
+  _pinAttempts = 0;
+  hideLogin();
+  if (typeof renderProfile === "function") renderProfile();
+  renderAccountUI();
+  if (typeof toast === "function") toast("Sign in holo ✓ " + p.name);
+  if (welcome !== false && typeof pushOptionEntry === "function"){
+    pushOptionEntry("Sign in holo ✓\n- Profile: " + p.name +
+      "\n- " + profileMetaText(p) +
+      "\n- Private — data stays on your device. Password/OTP/card ami save, repeat ba share kori na.",
+      "login · " + p.provider);
+  }
+}
+function switchToProfile(id){
+  var p = profileById(id);
+  if (!p) return;
+  if (p.id === state.account.activeId && _loginMode === "signin") return;
+  if (p.pinHash){
+    _pendingProfileId = p.id;
+    showLogin(_loginMode === "locked" ? "locked" : _loginMode === "signedout" ? "signedout" : "signin");
+    $("pinMsg").textContent = "";
+    $("loginMsg").textContent = p.name + "-er PIN dao, tarpor sign in hobe.";
+    return;
+  }
+  signInProfile(p);
+}
+function lockWithPin(){
+  var p = activeProfile();
+  if (!p.pinHash){
+    showLogin("signin");
+    $("loginMsg").textContent = "Lock korte age PIN set koro — profile bananor somoy, ba Settings > Safety, Login & Google > Login & profile theke.";
+    return false;
+  }
+  _pendingProfileId = null;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (typeof stopLiveVoice === "function"){ try { stopLiveVoice(); } catch (e) {} }
+  showLogin("locked");
+  setAvatar("idle", "Lock kora ache — PIN dile abar kotha hobe.");
+  return true;
+}
+function signOutAccount(){
+  var p = activeProfile();
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (typeof stopLiveVoice === "function"){ try { stopLiveVoice(); } catch (e) {} }
+  _pendingProfileId = null;
+  if (p.pinHash){
+    showLogin("locked");
+    $("loginMsg").textContent = "Sign out holo. Abar dhukte PIN lagbe.";
+  } else {
+    showLogin("signedout");
+    $("loginMsg").textContent = "Sign out holo. Profile bachai kore abar sign in koro.";
+  }
+  setAvatar("idle", "Sign out kora ache — sign in korle abar kotha hobe.");
+}
+function createProfile(name, gmail, provider, pin){
+  state.account.seq++;
+  var p = {
+    id: "profile-" + state.account.seq + "-" + Date.now().toString(36),
+    name: String(name || "").trim() || "Shohag",
+    gmail: String(gmail || "").trim(),
+    provider: provider || "local",
+    pinHash: "", pinSalt: ""
+  };
+  if (pin) setProfilePin(p, pin);
+  state.account.profiles.push(p);
+  return p;
+}
+
+/* ---------- login screen wiring ---------- */
+$("accountBtn").addEventListener("click", function(){
+  showLogin(_loginMode === "locked" ? "locked" : _loginMode === "signedout" ? "signedout" : "signin");
+});
+$("loginCloseBtn").addEventListener("click", function(){
+  if (_loginMode === "signin") hideLogin();
+});
+$("pinForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var target = _pendingProfileId ? profileById(_pendingProfileId) : activeProfile();
+  if (!target) return;
+  var now = Date.now();
+  if (now < _pinLockedUntil){
+    $("pinMsg").textContent = "Onek bar bhul PIN deoa hoyeche. Ektu opekkha kore abar try koro.";
+    return;
+  }
+  if (verifyProfilePin(target, $("pinInput").value)){
+    $("pinInput").value = "";
+    $("pinMsg").textContent = "";
+    signInProfile(target);
+    return;
+  }
+  _pinAttempts++;
+  $("pinInput").value = "";
+  if (_pinAttempts >= 5){
+    _pinLockedUntil = now + 30000;
+    _pinAttempts = 0;
+    var btn = $("pinUnlockBtn");
+    btn.disabled = true;
+    $("pinMsg").textContent = "Onek bar bhul PIN deoa hoyeche. 30 second por abar try koro.";
+    setTimeout(function(){ btn.disabled = false; $("pinMsg").textContent = ""; }, 30000);
+  } else {
+    $("pinMsg").textContent = "PIN thik na — abar try koro.";
+  }
+  $("pinInput").focus();
+});
+$("googleBtn").addEventListener("click", function(){
+  var form = $("googleForm");
+  form.hidden = !form.hidden;
+  if (!form.hidden){
+    if (!$("googleName").value) $("googleName").value = activeProfile().name;
+    $("googleMsg").textContent = _loginMode === "locked"
+      ? "Gmail label link hobe, kintu unlock-er jonno PIN lagbei."
+      : "";
+    setTimeout(function(){ $("googleGmail").focus(); }, 60);
+  }
+});
+$("googleForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var gmail = $("googleGmail").value.trim();
+  var name = $("googleName").value.trim() || activeProfile().name;
+  var pin = $("googlePin").value.trim();
+  if (!validGmail(gmail)){
+    $("googleMsg").textContent = "Thik Gmail address lekho — jemon naam@example.com format-e. Password dio na.";
+    return;
+  }
+  if (_loginMode === "locked"){
+    var p = activeProfile();
+    p.gmail = gmail; p.provider = "google";
+    $("googleGmail").value = ""; $("googlePin").value = "";
+    $("googleMsg").textContent = "Gmail label link holo ✓ (" + maskGmail(gmail) + ") Kintu PIN chara unlock hobe na — upore PIN dao.";
+    renderAccountUI();
+    return;
+  }
+  if (pin && !validPin(pin)){
+    $("googleMsg").textContent = "PIN 4–8 digit hote hobe, ba khali rakho.";
+    return;
+  }
+  var existing = null;
+  state.account.profiles.forEach(function(x){
+    if (x.gmail && x.gmail.toLowerCase() === gmail.toLowerCase()) existing = x;
+  });
+  $("googleGmail").value = ""; $("googlePin").value = "";
+  if (existing){
+    existing.provider = "google";
+    if (name) existing.name = name;
+    if (pin && !existing.pinHash) setProfilePin(existing, pin);
+    switchToProfile(existing.id);
+    return;
+  }
+  signInProfile(createProfile(name, gmail, "google", pin));
+});
+$("createProfileForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (_loginMode === "locked") return;
+  var name = $("createName").value.trim();
+  var gmail = $("createGmail").value.trim();
+  var pin = $("createPin").value.trim();
+  var pin2 = $("createPin2").value.trim();
+  if (!name){ $("createMsg").textContent = "Age naam lekho."; return; }
+  if (gmail && !validGmail(gmail)){
+    $("createMsg").textContent = "Gmail address thik format-e lekho, ba khali rakho. Password dio na.";
+    return;
+  }
+  if (pin && !validPin(pin)){
+    $("createMsg").textContent = "PIN 4–8 digit hote hobe, ba khali rakho.";
+    return;
+  }
+  if (pin !== pin2){
+    $("createMsg").textContent = "Dui PIN milche na — ek-i PIN dui bar dao.";
+    return;
+  }
+  $("createName").value = ""; $("createGmail").value = "";
+  $("createPin").value = ""; $("createPin2").value = "";
+  $("createMsg").textContent = "";
+  signInProfile(createProfile(name, gmail, "local", pin));
+});
+
+/* ---------- Settings panels: login / Google / safety ---------- */
+function googleLinkBtn(label, href){
+  var a = document.createElement("a");
+  a.className = "lion-link-btn";
+  a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+  a.textContent = label;
+  return a;
+}
+function renderLoginPanel(body){
+  settingsBack(body);
+  var p = activeProfile();
+  var status = fStatus();
+  body.appendChild(fGrid([
+    fCard("Current profile", p.name + " · " + profileMetaText(p) +
+      "\nPrivate — data stays on your device.", []),
+    fCard("PIN lock", p.pinHash
+      ? "PIN set ache. Lock chap dile chat PIN screen-er pichone lukabe."
+      : "PIN ekhono set hoyni. Niche PIN set korle lock korte parbe.", []),
+    fCard("Local lock — honest limit",
+      "Local lock only — not bank-grade security. Server nai, tai device + page source thakle keu bypass korte pare. PIN sudhu session memory-te thake; file, brain export ba page-e lekha hoy na.", [])
+  ]));
+  body.appendChild(fRow([
+    fBtn("Sign in screen kholo", function(){ showLogin("signin"); }, "primary"),
+    fBtn("🔒 Lock koro", function(){
+      if (!lockWithPin()) status.textContent = "Lock korte age PIN set koro.";
+    }),
+    fBtn("Sign out", function(){ signOutAccount(); })
+  ]));
+  var listTitle = fEl("h3", "", "Profile switch / sign in");
+  body.appendChild(listTitle);
+  var list = fEl("div", "profile-list");
+  buildProfileRows(list, function(){ openFunctionPanel("login"); });
+  body.appendChild(list);
+  var curPin = fInput("password", p.pinHash ? "Current PIN dao" : "PIN set na thakle khali rakho");
+  curPin.inputMode = "numeric"; curPin.maxLength = 8; curPin.autocomplete = "current-password";
+  var newPin = fInput("password", "Notun PIN (4–8 digit)");
+  newPin.inputMode = "numeric"; newPin.maxLength = 8; newPin.autocomplete = "new-password";
+  var newPin2 = fInput("password", "Notun PIN abar dao");
+  newPin2.inputMode = "numeric"; newPin2.maxLength = 8; newPin2.autocomplete = "new-password";
+  var form = fEl("div", "fform");
+  form.appendChild(fField("Current PIN (PIN set thakle)", curPin));
+  form.appendChild(fField("Notun PIN", newPin));
+  form.appendChild(fField("Notun PIN abar", newPin2));
+  body.appendChild(form);
+  body.appendChild(fRow([
+    fBtn(p.pinHash ? "PIN bodlau" : "PIN set koro", function(){
+      var prof = activeProfile();
+      if (prof.pinHash && !verifyProfilePin(prof, curPin.value.trim())){
+        status.textContent = "Current PIN thik na — PIN bodlano hoyni.";
+        return;
+      }
+      if (!validPin(newPin.value.trim())){
+        status.textContent = "Notun PIN 4–8 digit hote hobe.";
+        return;
+      }
+      if (newPin.value.trim() !== newPin2.value.trim()){
+        status.textContent = "Dui notun PIN milche na.";
+        return;
+      }
+      setProfilePin(prof, newPin.value.trim());
+      curPin.value = ""; newPin.value = ""; newPin2.value = "";
+      renderAccountUI();
+      status.textContent = "PIN set holo ✓ Ekhon Lock chap dile chat lock hobe. PIN kothao save/export hobe na.";
+      openFunctionPanel("login");
+    }, "primary"),
+    fBtn("PIN remove koro", function(){
+      var prof = activeProfile();
+      if (!prof.pinHash){ status.textContent = "PIN set-i nai."; return; }
+      if (!verifyProfilePin(prof, curPin.value.trim())){
+        status.textContent = "Current PIN thik na — PIN remove hoyni.";
+        return;
+      }
+      prof.pinHash = ""; prof.pinSalt = "";
+      curPin.value = ""; newPin.value = ""; newPin2.value = "";
+      renderAccountUI();
+      openFunctionPanel("login");
+    })
+  ]));
+  body.appendChild(fNote("Notun profile banate ba Google profile diye sign in korte uporer \"Sign in screen kholo\" chap dao. Owner profile holo Shohag (default). Profile/PIN page reload korle muche jabe — brain save file-e profile label thakte pare, kintu PIN/password kokhono na."));
+  body.appendChild(status);
+}
+function renderGooglePanel(body){
+  settingsBack(body);
+  var p = activeProfile();
+  var status = fStatus();
+  body.appendChild(fGrid([
+    fCard("Gmail profile", p.gmail
+      ? "Link kora ache: " + maskGmail(p.gmail) + " (sudhu label, full address repeat kori na)."
+      : "Ekhono Gmail label link hoyni.", [
+      fBtn("Continue with Google", function(){
+        showLogin("signin");
+        $("googleForm").hidden = false;
+        if (!$("googleName").value) $("googleName").value = activeProfile().name;
+        setTimeout(function(){ $("googleGmail").focus(); }, 80);
+      }, "primary")
+    ]),
+    fCard("Honest label",
+      "Google sign-in here links a local profile only — it does not verify the Google account on a server. Real Google account verification needs a server-backed build.", []),
+    fCard("Google password",
+      "Google password kokhono chaowa hobe na, rakha-o hobe na. Gmail address sudhu profile label. Keu password chaile dio na.", [])
+  ]));
+  var links = fEl("div", "row");
+  links.appendChild(googleLinkBtn("Gmail kholo", "https://mail.google.com/"));
+  links.appendChild(googleLinkBtn("Google Drive", "https://drive.google.com/"));
+  links.appendChild(googleLinkBtn("Google account", "https://myaccount.google.com/"));
+  body.appendChild(links);
+  body.appendChild(fRow([
+    fBtn("Login & profile", function(){ openFunctionPanel("login"); }),
+    fBtn("Safety & privacy lock", function(){ openFunctionPanel("safety"); })
+  ]));
+  body.appendChild(status);
+}
+function renderSafetyPanel(body){
+  settingsBack(body);
+  var status = fStatus();
+  body.appendChild(fGrid([
+    fCard("Private — data stays on your device",
+      "Chat, memory, profile ar PIN sudhu ei session-e, ei device-e. Kono server-e pathano hoy na.", []),
+    fCard("Personal-data guard",
+      "Password, OTP, PIN, card/bank number, token/API key, Gmail address, phone number ba thikana chat-e ele AI mask kore warning dibe — save, repeat ba share korbe na.", []),
+    fCard("Brain export safety",
+      "Brain save file / chat export-e secret, PIN, password, token thakbe na — export-er age sob mask/strip hoy. Profile label (naam, Gmail label) thakte pare, PIN na.", []),
+    fCard("PIN lock limit",
+      "Local lock only — not bank-grade security. Device + page source thakle bypass sombhob. PIN session memory-tei thake.", [])
+  ]));
+  body.appendChild(fRow([
+    fBtn("Login & profile — PIN lock", function(){ openFunctionPanel("login"); }, "primary"),
+    fBtn("Gmail / Google options", function(){ openFunctionPanel("google-options"); }),
+    fBtn("Safety test koro", function(){
+      var r = lionSafetySelfTest();
+      status.textContent = "Safety test: " + r.pass + "/" + r.total + " pass — " + r.lines.join(" · ");
+    }),
+    fBtn("⬇ Brain save file download", function(){ exportAllData(status); }),
+    fBtn("⬇ Export chat", function(){ $("exportChatBtn").click(); })
+  ]));
+  body.appendChild(fNote("Mone rakho: asol password/OTP kokhono chat-e dio na. Bhul kore diye felle official app/site theke sathe sathe bodle nao."));
+  body.appendChild(status);
+}
+function lionSafetySelfTest(){
+  var lines = [], pass = 0, total = 0;
+  function check(label, ok){
+    total++; if (ok) pass++;
+    lines.push((ok ? "✓ " : "✗ ") + label);
+  }
+  var fakePass = "pass" + "word: " + "x" + "y" + "z" + "12345";
+  check("password mask", maskSecrets(fakePass).indexOf("xyz12345") === -1);
+  check("gmail mask", maskSecrets("amar gmail test.user" + "@" + "gmail.com").indexOf("test.user") === -1);
+  check("card mask", maskSecrets("4111 1111 1111 1111").indexOf("4111") === -1);
+  check("phone mask", maskSecrets("01" + "712345678").indexOf("712345678") === -1);
+  check("normal kotha thik ache", maskSecrets("250 + 175 koto?") === "250 + 175 koto?");
+  var tmp = { name: "Test", gmail: "", provider: "local", pinHash: "", pinSalt: "" };
+  setProfilePin(tmp, "2468");
+  check("PIN verify", verifyProfilePin(tmp, "2468") && !verifyProfilePin(tmp, "1357"));
+  var clean = sanitizeDeep({ pin: "2468", nested: { token: "abc", note: fakePass } });
+  check("export strip", !("pin" in clean) && !("token" in clean.nested) &&
+    clean.nested.note.indexOf("xyz12345") === -1);
+  check("gmail label mask", maskGmail("someone" + "@" + "gmail.com").indexOf("someone") === -1);
+  return { pass: pass, total: total, lines: lines };
+}
+
+/* ---------- chat guard + login commands ---------- */
+function replyInChat(userText, aiText, meta, forceVoice){
+  addMsg(userText, "user");
+  state.currentChat.push({ who: "user", text: userText });
+  state.messages++;
+  var entry = { who: "ai", text: aiText, meta: meta, prompt: userText };
+  state.currentChat.push(entry);
+  state.lastAnswer = aiText;
+  renderAiMsg(aiText, meta, userText, entry, true);
+  updateStats();
+  upsertChat();
+  speak(aiText, !!(forceVoice || wantsVoice(userText)));
+}
+var _safetyPrevSend = send;
+send = function(text, opts){
+  var raw = (text || "").trim();
+  if (!raw) return;
+  if (_loginMode === "locked" || _loginMode === "signedout"){
+    showLogin(_loginMode);
+    return;
+  }
+  if (hasSecret(raw)){
+    replyInChat(maskSecrets(raw), safetyWarningText(raw), "safety · secret blocked");
+    setAvatar("idle", "Safety warning — secret mask kore dilam, save korini.", 3200);
+    return;
+  }
+  var n = norm(raw);
+  if (/^(lock koro|lock|pin lock koro|app lock koro|chat lock koro)$/.test(n)){
+    if (activeProfile().pinHash){
+      replyInChat(raw, "Lock korchi ✓ PIN chara chat khulbe na.", "login · lock");
+      setTimeout(lockWithPin, 650);
+    } else {
+      replyInChat(raw, "Lock korte age PIN set koro. Uporer profile button ba Settings > Safety, Login & Google > Login & profile theke PIN set koro — tarpor \"lock koro\" bolo.", "login · pin needed");
+      setTimeout(function(){ showLogin("signin"); }, 650);
+    }
+    return;
+  }
+  if (/^(sign out|logout|log out|signout koro|sign out koro)$/.test(n)){
+    replyInChat(raw, "Sign out korchi ✓ Abar sign in na kora porjonto chat lukano thakbe.", "login · sign out");
+    setTimeout(signOutAccount, 650);
+    return;
+  }
+  if (/^(login|sign in|login koro|sign in koro|profile kholo|profile dekhao)$/.test(n)){
+    replyInChat(raw, "Sign in screen khulchi — profile bachai, notun profile, PIN lock ba Google/Gmail label, sob ekhane.", "login · open");
+    setTimeout(function(){ showLogin("signin"); }, 450);
+    return;
+  }
+  if (/^(google sign in|google login|gmail sign in|continue with google|google diye login koro)$/.test(n)){
+    replyInChat(raw, "Continue with Google khulchi. Mone rakho: ekhane Google sign-in sudhu local profile label — server-e Google account verify hoy na, ar Google password kokhono chaowa hobe na.", "login · google");
+    setTimeout(function(){
+      showLogin("signin");
+      $("googleForm").hidden = false;
+      if (!$("googleName").value) $("googleName").value = activeProfile().name;
+    }, 450);
+    return;
+  }
+  _safetyPrevSend(text, opts);
+};
+
+var _safetyPrevRunEngine = runEngine;
+runEngine = function(raw){
+  var text = String(raw || "");
+  function R(answer, intent, detail){
+    return { text: answer, intent: intent, conf: 97, layer: "tools", tool: false,
+      steps: [["Safety + Login", detail], ["Uttor banano holo", "Safety niyom mene uttor sajano holo — secret repeat kora hoyni."]] };
+  }
+  if (hasSecret(text))
+    return R(safetyWarningText(text), "safety-guard", "Personal data detect hoyeche — mask kore warning, save/repeat/share na.");
+  var n = norm(text);
+  var lang = detectLang(text);
+  if (/(safety test|login test|privacy test)/.test(n)){
+    var r = lionSafetySelfTest();
+    return R("Safety + Login test: " + r.pass + "/" + r.total + " pass\n\n" + r.lines.join("\n") +
+      "\n\nPrivate — data stays on your device. PIN local lock only, Google sign-in local profile label only.",
+      "safety-test", "Safety self-test chalano holo.");
+  }
+  if (/(amar|my) (password|otp|pin|card|token)/.test(n) && /(ki|dao|bolo|dekhao|what|show)/.test(n))
+    return R(pick(lang,
+      "I never save, repeat or share passwords, OTP codes, PINs, card numbers or tokens — so I cannot show yours, and I do not have it. Never send those in chat. If you shared one anywhere, change it from the official app/site now.",
+      "Ami password, OTP, PIN, card number ba token kokhono save, repeat ba share kori na — tai tomar-ta dekhate parbo na, amar kache nai-o. Egula chat-e kokhono dio na. Kothao diye thakle official app/site theke ekhoni bodle nao.",
+      "আমি password, OTP, PIN, card number বা token কখনো save, repeat বা share করি না — তাই তোমারটা দেখাতে পারব না, আমার কাছে নেইও। এগুলো chat-এ কখনো দিও না।"),
+      "safety-refuse", "Secret chaowa hoyeche — refuse, karon save/repeat/share hoy na.");
+  if (/(amar gmail|my gmail|gmail address ki|amar email)/.test(n)){
+    var p = activeProfile();
+    return R(p.gmail
+      ? pick(lang,
+          "Your Gmail profile label is linked (" + maskGmail(p.gmail) + "). I do not repeat the full address in chat.",
+          "Tomar Gmail profile label link kora ache (" + maskGmail(p.gmail) + "). Full address chat-e repeat kori na.",
+          "তোমার Gmail profile label link করা আছে (" + maskGmail(p.gmail) + ")। Full address chat-এ repeat করি না।")
+      : pick(lang,
+          "No Gmail label is linked yet. Use Continue with Google on the sign-in screen — it only links a local profile label, never your Google password.",
+          "Ekhono Gmail label link hoyni. Sign in screen-e Continue with Google chap dao — eta sudhu local profile label, Google password kokhono na.",
+          "এখনো Gmail label link হয়নি। Sign in screen-এ Continue with Google চাপ দাও — এটা শুধু local profile label।"),
+      "safety-gmail", "Gmail label masked kore bola holo.");
+  }
+  if (/(safety|privacy|personal data|data share|data safe|nirapotta)/.test(n))
+    return R(pick(lang,
+      "Safety lock on ✓\n• Private — data stays on your device; nothing is sent to a server.\n• Password, OTP, PIN, card/bank number, token, Gmail address, phone number or home address in chat gets masked with a warning — never saved, repeated or shared.\n• Brain save / chat export strips secrets, PINs and tokens before download.\n• PIN lock and Google profile are local, session-only (details in Settings > Safety, Login & Google).",
+      "Safety lock on ✓\n• Private — data stays on your device; server-e kichu pathano hoy na.\n• Password, OTP, PIN, card/bank number, token, Gmail address, phone number ba thikana chat-e ele mask + warning — save, repeat ba share hobe na.\n• Brain save / chat export-er age secret, PIN, token strip hoy.\n• PIN lock ar Google profile local, session-only (Settings > Safety, Login & Google).",
+      "Safety lock on ✓\n• Private — data stays on your device; server-এ কিছু পাঠানো হয় না।\n• Password, OTP, PIN, card/bank number, token, Gmail address, phone number বা ঠিকানা chat-এ এলে mask + warning — save, repeat বা share হবে না।\n• Brain save / chat export-এর আগে secret, PIN, token strip হয়।"),
+      "safety-info", "Safety niyom bola holo.");
+  if (/(login|sign in|sign out|logout|pin lock|profile (ki|koro|kholo|banau|dekhao|switch)|google (sign|login)|gmail (sign|login|profile)|continue with google)/.test(n))
+    return R(pick(lang,
+      "Login system:\n• Profile: owner profile is Shohag by default. Create a local profile (name + optional Gmail label) from the profile button at the top or Settings > Safety, Login & Google.\n• PIN lock: set a 4–8 digit PIN, then say \"lock koro\" or tap Lock. Wrong PIN shows only a generic error.\n• Continue with Google links a local Gmail profile label only — it does not verify the Google account on a server, and your Google password is never asked for or stored.\n• Honest limit: local lock only, not bank-grade security; PIN/profile live in session memory only and clear on reload.",
+      "Login system:\n• Profile: owner profile default Shohag. Uporer profile button ba Settings > Safety, Login & Google theke local profile banau (naam + optional Gmail label).\n• PIN lock: 4–8 digit PIN set kore \"lock koro\" bolo ba Lock chap dao. Bhul PIN-e sudhu generic error dekhabe.\n• Continue with Google sudhu local Gmail profile label link kore — server-e Google account verify hoy na, Google password kokhono chaowa ba rakha hoy na.\n• Sotti limit: local lock only, bank-grade security na; PIN/profile session memory-tei thake, reload-e muche jay.",
+      "Login system:\n• Profile: owner profile default Shohag। উপরের profile button বা Settings > Safety, Login & Google থেকে local profile বানাও।\n• PIN lock: 4–8 digit PIN set করে \"lock koro\" বলো।\n• Continue with Google শুধু local Gmail profile label — server-এ verify হয় না, Google password কখনো চাওয়া হয় না।\n• সত্যি limit: local lock only, bank-grade security না।"),
+      "login-info", "Login/PIN/Google niyom bola holo.");
+  var result = _safetyPrevRunEngine(raw);
+  try {
+    if (result && result.text && result.intent !== "password")
+      result.text = maskAnswerText(result.text);
+    if (result && result.steps)
+      result.steps = result.steps.map(function(s){
+        return [s[0], maskSecrets(String(s[1] == null ? "" : s[1]))];
+      });
+  } catch (e) {}
+  return result;
+};
+
+/* ---------- export / import safety ---------- */
+var _safetyPrevCollect = collectDataSave;
+collectDataSave = function(){
+  var data = sanitizeDeep(_safetyPrevCollect());
+  var p = activeProfile();
+  var profile = {
+    name: p.name, gmail: p.gmail, provider: p.provider,
+    profiles: state.account.profiles.map(function(x){
+      return { name: x.name, gmail: x.gmail, provider: x.provider };
+    })
+  };
+  data.profile = profile;
+  if (data.aiEngine) data.aiEngine.profile = profile;
+  data.note = "Ek-i brain save file My Lion ar AI Engine duitatei import hobe. " +
+    "PIN, password, OTP, token, API key ba secret ei file-e nai — export-er age mask/strip hoyeche. " +
+    "Profile label (naam, Gmail label) thakte pare.";
+  return data;
+};
+var _safetyPrevImport = importDataObject;
+importDataObject = function(data){
+  var incomingProfile = null;
+  try {
+    incomingProfile = (data && data.profile) ||
+      (data && data.aiEngine && data.aiEngine.profile) || null;
+  } catch (e) {}
+  var summary = _safetyPrevImport(sanitizeDeep(data));
+  try {
+    if (incomingProfile && (incomingProfile.name || incomingProfile.gmail)){
+      var gmail = String(incomingProfile.gmail || "").trim();
+      var found = null;
+      state.account.profiles.forEach(function(x){
+        if (gmail && x.gmail && x.gmail.toLowerCase() === gmail.toLowerCase()) found = x;
+      });
+      if (!found){
+        found = createProfile(String(incomingProfile.name || "Shohag"),
+          validGmail(gmail) ? gmail : "",
+          incomingProfile.provider === "google" ? "google" : "local", "");
+      }
+      state.account.activeId = found.id;
+      if (!state.personal) state.personal = { name: "", about: "", style: "friend" };
+      state.personal.name = found.name;
+      renderAccountUI();
+      if (typeof renderProfile === "function") renderProfile();
+    }
+  } catch (e) {}
+  return summary;
+};
+/* chat export: age history mask koro, tarpor original handler cholbe */
+$("exportChatBtn").addEventListener("click", function(){
+  try {
+    (state.currentChat || []).forEach(function(e){ e.text = maskSecrets(e.text); if (e.prompt) e.prompt = maskSecrets(e.prompt); });
+    (state.chats || []).forEach(function(c){
+      (c.entries || []).forEach(function(e){ e.text = maskSecrets(e.text); if (e.prompt) e.prompt = maskSecrets(e.prompt); });
+      if (c.title) c.title = maskSecrets(c.title);
+    });
+  } catch (e) {}
+}, true);
+
+/* chat / feedback download-eo secret mask */
+var _safetyPrevDownload = download;
+download = function(name, content, type){
+  if (typeof content === "string" && /chat|feedback/.test(String(name || "")))
+    content = maskSecrets(content);
+  return _safetyPrevDownload(name, content, type);
+};
+/* memory display-teo secret dekhabe na */
+var _safetyPrevRenderMemory = renderMemory;
+renderMemory = function(){
+  try {
+    (state.memory || []).forEach(function(f){ f.text = maskSecrets(f.text); });
+    (state.learned || []).forEach(function(f){ f.q = maskSecrets(f.q); f.a = maskSecrets(f.a); });
+  } catch (e) {}
+  _safetyPrevRenderMemory();
+};
+
+/* personal naam bodlale active profile-eo sync */
+var _safetyPrevRenderProfile = renderProfile;
+renderProfile = function(){
+  var p = activeProfile();
+  if (state.personal && state.personal.name && state.personal.name !== p.name)
+    p.name = state.personal.name;
+  _safetyPrevRenderProfile();
+  renderAccountUI();
+};
+var _safetyPrevPushOption = pushOptionEntry;
+pushOptionEntry = function(text, meta){
+  var entry = _safetyPrevPushOption(maskSecrets(text), meta);
+  var p = activeProfile();
+  if (state.personal && state.personal.name && state.personal.name !== p.name){
+    p.name = state.personal.name;
+    renderAccountUI();
+  }
+  return entry;
+};
+var _safetyPrevClearAll = clearAllSessionData;
+clearAllSessionData = function(){
+  _safetyPrevClearAll();
+  state.account = {
+    profiles: [{ id: "owner", name: "Shohag", gmail: "", provider: "owner", pinHash: "", pinSalt: "" }],
+    activeId: "owner", seq: 0
+  };
+  hideLogin();
+  renderAccountUI();
+};
+
+renderAccountUI();
+
 </script>
 </body>
 </html>

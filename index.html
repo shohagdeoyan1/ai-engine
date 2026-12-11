@@ -1674,7 +1674,7 @@ function detectLang(raw){
   if (/[\u1200-\u137F]/.test(raw)) return "am";
   if (/[\u0530-\u058F]/.test(raw)) return "hy";
   var n = " " + norm(raw) + " ";
-  var bl = [" ami "," tumi "," kemon "," acho "," ki "," koto "," bolo "," koro "," dao "," chai "," hobe "," ache "," dhonnobad "," assalamu "," shikho "," mone "," rakho "," ajke "," ekhon "," somoy "," tarikh "," rajdhani "," golpo "," gaan "," kholo "," amar "," tomar "," bhai "," valo "," bhalo "," kothay "," ken "," kivabe "," kibhabe "," kon "," bibhag "," jela "," mudra "," mohadesh "," khay "," baccha "];
+  var bl = [" ami "," tumi "," kemon "," acho "," ki "," koto "," bolo "," koro "," dao "," chai "," hobe "," ache "," dhonnobad "," assalamu "," shikho "," mone "," rakho "," ajke "," ekhon "," somoy "," tarikh "," rajdhani "," golpo "," gaan "," kholo "," amar "," tomar "," bhai "," valo "," bhalo "," kothay "," ken "," kivabe "," kibhabe "," kon "," bibhag "," jela "," mudra "," mohadesh "," khay "," baccha "," konta "," sobcheye "," shobcheye "," groho "," prani "," abishkar "];
   for (var i = 0; i < bl.length; i++) if (n.indexOf(bl[i]) > -1) return "bl";
   var latin = [
     ["hi", [" kaise ho "," dhanyavaad "," aap kaun "," namaste "," shukriya "," kya hai "," mujhe "," batao "]],
@@ -10229,7 +10229,7 @@ function lionProVersion(raw){
   return lionProResult(text, "professional-core-v19",
     "Professional Core v19 status: " + TRAIN_DATASET.length + " Q&A, " + TRAIN_VOCAB.length + " vocabulary mapping.", raw);
 }
-var _proPrevRunEngine = runEngine;
+var _lionProPrevRunEngine = runEngine;
 runEngine = function(raw){
   var n = norm(raw);
   var teachLike = /^(shikho|shikhe nao|learn|mone rakho|remember)\b/.test(n);
@@ -10238,7 +10238,7 @@ runEngine = function(raw){
     try { direct = lionProIdentity(raw) || lionProVersion(raw); } catch (e) { direct = null; }
     if (direct) return direct;
   }
-  var result = _proPrevRunEngine(raw);
+  var result = _lionProPrevRunEngine(raw);
   try {
     if (!teachLike && result && (result.intent === "unknown" || result.intent === "guide-rag-fallback")){
       var extra = trainDatasetAnswer(raw, ["identity", "model", "professional"]);
@@ -10492,7 +10492,23 @@ var LION_V20_QA = [
 ["koto fast tumi","Ami page-er vitorei choli, tai uttor pray sathe sathei ashe. Sothik map dekhte bolo: 'speed test koro'.","model","banglish"],
 ["professional mode ki","Professional mode mane amar uttor aro sajano: age main kotha, tarpor point/step, sheshe poroborti podokkhep. Bolo 'professional kore dao: tomar lekha' — ami sajiye dibo.","model","banglish"],
 ["sob kisu jano ki","Sotti kotha: sob kichu jana amar pokkhe somvob na — ami page-er vitore chola engine, live internet nai. Kintu onek bisoy shikhano ache, ar ja jani na ta baniye bolbo na — shikhiye dile mone rakhbo.","model","banglish"],
-["tumi ki trained model","Na — ami boro trained model na. Ami Lion Engine Core: page-er vitore chola rule/intent engine, Shohag-er training dataset diye sajano. Ja jani sotti korei boli.","model","banglish"]
+["tumi ki trained model","Na — ami boro trained model na. Ami Lion Engine Core: page-er vitore chola rule/intent engine, Shohag-er training dataset diye sajano. Ja jani sotti korei boli.","model","banglish"],
+/* Daily training update 2026-12-11: general-knowledge batch (internal only) */
+["sobcheye druto sthol prani konta","Cheetah — ghontay pray 100 kilometre dourate pare.","general_knowledge","banglish"],
+["what is the fastest land animal","The cheetah — it can run at about 100 kilometres per hour.","general_knowledge","english"],
+["সবচেয়ে দ্রুত স্থল প্রাণী কোনটা","চিতা (Cheetah) — ঘণ্টায় প্রায় ১০০ কিলোমিটার দৌড়াতে পারে।","general_knowledge","bangla"],
+["pani koto degree te fote","Shomudro-prishthe 100 degree Celsius.","general_knowledge","banglish"],
+["at what temperature does water boil","At sea level, 100 degrees Celsius.","general_knowledge","english"],
+["পানি কত ডিগ্রিতে ফোটে","সমুদ্রপৃষ্ঠে ১০০ ডিগ্রি সেলসিয়াসে।","general_knowledge","bangla"],
+["shourjo mondoler sobcheye boro groho konta","Brihoshpoti (Jupiter).","general_knowledge","banglish"],
+["what is the largest planet in the solar system","Jupiter.","general_knowledge","english"],
+["সৌরজগতের সবচেয়ে বড় গ্রহ কোনটা","বৃহস্পতি (Jupiter)।","general_knowledge","bangla"],
+["manusher mostishko koto percent pani","Pray 73-75 percent.","general_knowledge","banglish"],
+["how much of the human brain is water","About 73-75 percent.","general_knowledge","english"],
+["মানুষের মস্তিষ্ক কত পারসেন্ট পানি","প্রায় ৭৩-৭৫ পারসেন্ট।","general_knowledge","bangla"],
+["kagojer abishkar kothay hoy","China-te, pray 105 AD — Cai Lun kagoj bananor poddhoti unnoto koren.","general_knowledge","banglish"],
+["where was paper invented","In China, around 105 AD — Cai Lun improved the papermaking process.","general_knowledge","english"],
+["কাগজের আবিষ্কার কোথায় হয়","চীনে, প্রায় ১০৫ খ্রিস্টাব্দে — Cai Lun কাগজ বানানোর পদ্ধতি উন্নত করেন।","general_knowledge","bangla"]
 ];
 var LION_V20_VOCAB = [
 ["safollo","সাফল্য","success","Work & life"],["porajoy","পরাজয়","defeat","Work & life"],["sombhabona","সম্ভাবনা","possibility","Work & life"],["challenge","চ্যালেঞ্জ","challenge","Work & life"],["gun","গুণ","quality","Work & life"],["netritto","নেতৃত্ব","leadership","Work & life"],["dol","দল","team","Work & life"],["kaushal","কৌশল","strategy","Work & life"],["uddeshyo","উদ্দেশ্য","purpose","Work & life"],["deadline","শেষ তারিখ","deadline","Work & life"],["report","প্রতিবেদন","report","Work & life"],["proposal","প্রস্তাব","proposal","Work & life"],["invoice","চালান","invoice","Business"],["customer","ক্রেতা","customer","Business"],["seba","সেবা","service","Business"],["bikri","বিক্রি","sale","Business"],["bikreta","বিক্রেতা","seller","Business"],["dam","দাম","price","Business"],["char","ছাড়","discount","Business"],["aay","আয়","income","Business"],["bay","ব্যয়","expense","Business"],["muldhon","মূলধন","capital","Business"],["punji","পুঁজি","capital fund","Business"],["joma","জমা","deposit","Business"],["budget","বাজেট","budget","Business"],["biggan","বিজ্ঞান","science","Learning"],["itihas","ইতিহাস","history","Learning"],["bhugol","ভূগোল","geography","Learning"],["gonit","গণিত","mathematics","Learning"],["bhasha","ভাষা","language","Learning"],["path","পাঠ","lesson","Learning"],["motamot","মতামত","opinion","Learning"],["result","ফলাফল","result","Learning"],["alochona","আলোচনা","discussion","Learning"],["siddhanto neya","সিদ্ধান্ত নেওয়া","decision making","Learning"],["sastho","স্বাস্থ্য","health","Health"],["rog","রোগ","disease","Health"],["jotno","যত্ন","care","Health"],["shorir","শরীর","body","Health"],["hospital","হাসপাতাল","hospital","Health"],["upokul","উপকূল","coast","Nature"],["dweep","দ্বীপ","island","Nature"],["moruvumi","মরুভূমি","desert","Nature"],["hrod","হ্রদ","lake","Nature"],["jhorna","ঝরনা","waterfall","Nature"],["bon","বন","forest","Nature"],["surjodoy","সূর্যোদয়","sunrise","Nature"],["surjasto","সূর্যাস্ত","sunset","Nature"],["brishti","বৃষ্টি","rain","Nature"],["batash","বাতাস","wind / air","Nature"],["agun","আগুন","fire","Nature"],["mati","মাটি","soil / earth","Nature"],["prithibi","পৃথিবী","Earth","Nature"],["mohakash","মহাকাশ","space","Nature"],["chand","চাঁদ","moon","Nature"],["groho","গ্রহ","planet","Nature"],["muhurto","মুহূর্ত","moment","Daily life"],["tarikh","তারিখ","date","Daily life"],["dupur","দুপুর","noon","Daily life"],["shondha","সন্ধ্যা","evening","Daily life"],["bochor","বছর","year","Daily life"]
@@ -10821,6 +10837,87 @@ runEngine = function(raw){
   return result;
 };
 
+
+/* ---- World-language phrases pack: 12 notun Q&A, internal brain-e (display-te list/Copy nai) ---- */
+var LION_BHASHA_QA = [
+  ["Romanian e hello kivabe bole", "Romanian-e hello bole \"Bună\" ba \"Salut\".", "languages", "banglish"],
+  ["Romanian e dhonnobad kivabe bole", "Romanian-e dhonnobad bole \"Mulțumesc\".", "languages", "banglish"],
+  ["Czech e hello kivabe bole", "Czech-e hello bole \"Ahoj\".", "languages", "banglish"],
+  ["Hungarian e dhonnobad kivabe bole", "Hungarian-e dhonnobad bole \"Köszönöm\".", "languages", "banglish"],
+  ["Tamil e hello kivabe bole", "Tamil-e hello bole \"Vanakkam\" (வணக்கம்).", "languages", "banglish"],
+  ["Tamil e dhonnobad kivabe bole", "Tamil-e dhonnobad bole \"Nandri\" (நன்றி).", "languages", "banglish"],
+  ["Amharic e hello kivabe bole", "Amharic-e hello bole \"Selam\" (ሰላም).", "languages", "banglish"],
+  ["Zulu e dhonnobad kivabe bole", "Zulu-te dhonnobad bole \"Ngiyabonga\".", "languages", "banglish"],
+  ["Icelandic e hello kivabe bole", "Icelandic-e hello bole \"Halló\".", "languages", "banglish"],
+  ["Welsh e hello kivabe bole", "Welsh-e hello bole \"Helo\".", "languages", "banglish"],
+  ["Spanish e goodbye kivabe bole", "Spanish-e goodbye bole \"Adiós\".", "languages", "banglish"],
+  ["French e good night kivabe bole", "French-e good night bole \"Bonne nuit\".", "languages", "banglish"]
+];
+try {
+  LION_BHASHA_QA.forEach(function(d){
+    TRAIN_DATASET.push(d);
+    if (typeof TRAIN_FINETUNE !== "undefined")
+      TRAIN_FINETUNE.push({ prompt: d[0], completion: d[1] });
+  });
+  TRAIN_INDEX = TRAIN_DATASET.map(function(d){
+    var canon = trainCanon(d[0]);
+    return { q: d[0], a: d[1], cat: d[2], lang: d[3], canon: canon, tokens: trainTokens(canon) };
+  });
+  TRAIN_DF = {};
+  TRAIN_INDEX.forEach(function(it){
+    it.tokens.forEach(function(t){ TRAIN_DF[t] = (TRAIN_DF[t] || 0) + 1; });
+  });
+  /* v20 speed index-o notun dataset diye abar banano, nahole notun Q&A khuje pabe na */
+  if (typeof LION_FAST_POSTINGS !== "undefined") {
+    LION_FAST_POSTINGS = {}; LION_FAST_EXACT = {}; LION_FAST_EMPTY = [];
+    TRAIN_INDEX.forEach(function(it, idx){
+      if (!LION_FAST_EXACT[it.canon]) LION_FAST_EXACT[it.canon] = [];
+      LION_FAST_EXACT[it.canon].push(idx);
+      if (!it.tokens.length) LION_FAST_EMPTY.push(idx);
+      it.tokens.forEach(function(t){
+        if (!LION_FAST_POSTINGS[t]) LION_FAST_POSTINGS[t] = [];
+        LION_FAST_POSTINGS[t].push(idx);
+      });
+    });
+  }
+  if (typeof _lionFindCache !== "undefined") { _lionFindCache = {}; _lionFindKeys = []; }
+} catch (e) {}
+
+function lionBhashaTest(raw){
+  var n = norm(raw);
+  if (!/(bhasha test|language phrase test|phrase test koro)/.test(n)) return null;
+  var pass = 0, lines = [];
+  LION_BHASHA_QA.forEach(function(d){
+    var hit = null;
+    try { hit = trainFind(d[0], ["languages"]); } catch (e) {}
+    var ok = !!(hit && hit.item.a === d[1]);
+    if (ok) pass++;
+    lines.push((ok ? "✓ " : "✗ ") + d[0] + " → " + (hit ? hit.item.a : "(uttor pai ni)"));
+  });
+  var text = "Bhasha test: " + pass + "/" + LION_BHASHA_QA.length + " pass\n\n" + lines.join("\n");
+  return trainResult(text, "bhasha-test", 97,
+    "World-language phrase pack self-test: " + pass + "/" + LION_BHASHA_QA.length + " pass.", raw);
+}
+var _bhashaPrevRunEngine = runEngine;
+runEngine = function(raw){
+  var n = norm(raw);
+  var teachLike = /^(shikho|shikhe nao|learn|mone rakho|remember)\b/.test(n);
+  if (!teachLike){
+    var direct = null;
+    try { direct = lionBhashaTest(raw); } catch (e) { direct = null; }
+    if (direct) return direct;
+    /* ei 12-ta phrase proshno exact millei dataset-er sothik uttor */
+    try {
+      var canon = " " + trainCanon(raw) + " ";
+      for (var i = 0; i < LION_BHASHA_QA.length; i++){
+        if (canon.indexOf(" " + trainCanon(LION_BHASHA_QA[i][0]) + " ") > -1)
+          return trainResult(LION_BHASHA_QA[i][1], "training-languages", 97,
+            "Training dataset Intent/Q&A match (languages): \"" + LION_BHASHA_QA[i][0] + "\".", raw);
+      }
+    } catch (e) {}
+  }
+  return _bhashaPrevRunEngine(raw);
+};
 </script>
 </body>
 </html>
